@@ -14,7 +14,7 @@
 # To change the copy deliberately: edit src/content/firstSession.ts and this
 # file together. The diff on this file is what a reviewer reads.
 # Lines starting with # are ignored; blank lines are ignored.
-The first session costs the same as every session after it: between €40 and €100 for fifty minutes. You choose the amount, and I don’t ask for a reason.
+The first session costs the same as every session after it: between €60 and €100 for fifty minutes. You choose the amount, and I don’t ask for a reason.
 The range is a solidarity scale. Those who can pay more make the lower end possible for those who can’t. The lower end is there if you are studying, between jobs, carrying debt or medical costs, or supporting other people.
 You pay after the session, within 24 hours, by bank transfer, Wise, Revolut or cryptocurrency. Nothing is paid in advance. If your plans change, tell me 24 hours ahead; a session cancelled later than that, or missed, is paid in full.
 It starts with a few lines from you, by email or Telegram: what brings you, and three times that would suit you, with your time zone. I reply within two working days.

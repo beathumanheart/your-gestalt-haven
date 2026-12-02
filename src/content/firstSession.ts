@@ -2,7 +2,7 @@
  * ============================================================
  * "THE FIRST SESSION" — the article at /take/first-session
  * ============================================================
- * ⚠️ The fee range (€40–€100) and the cancellation rule (24 hours, then paid
+ * ⚠️ The fee range (€60–€100) and the cancellation rule (24 hours, then paid
  * in full) are also stated in the offer agreement and in the `session_types`
  * rows the service pages price from. If either changes, this text changes
  * with it — there is no derivation here, because the article states the terms
@@ -57,7 +57,7 @@ export const firstSessionEN: FirstSessionContent = {
       id: "cost",
       heading: "What it costs",
       paragraphs: [
-        "The first session costs the same as every session after it: between €40 and €100 for fifty minutes. You choose the amount, and I don’t ask for a reason.",
+        "The first session costs the same as every session after it: between €60 and €100 for fifty minutes. You choose the amount, and I don’t ask for a reason.",
         "The range is a solidarity scale. Those who can pay more make the lower end possible for those who can’t. The lower end is there if you are studying, between jobs, carrying debt or medical costs, or supporting other people.",
         "You pay after the session, within 24 hours, by bank transfer, Wise, Revolut or cryptocurrency. Nothing is paid in advance. If your plans change, tell me 24 hours ahead; a session cancelled later than that, or missed, is paid in full.",
       ],
@@ -141,7 +141,7 @@ export const firstSessionRU: FirstSessionContent = {
       id: "cost",
       heading: "Сколько стоит",
       paragraphs: [
-        "Первая встреча стоит столько же, сколько любая следующая: от 40 до 100 € за пятьдесят минут. Сумму выбираете вы, и объяснять свой выбор не нужно.",
+        "Первая встреча стоит столько же, сколько любая следующая: от 60 до 100 € за пятьдесят минут. Сумму выбираете вы, и объяснять свой выбор не нужно.",
         "Это солидарная оплата. Те, кто может платить больше, делают встречи доступными для тех, кому сейчас трудно. Нижняя граница — для вас, если вы учитесь, ищете работу, выплачиваете долги, оплачиваете лечение или поддерживаете близких деньгами.",
         "Оплата — после сессии, в течение 24 часов: банковским переводом, через Wise, Revolut или криптовалютой. Заранее платить ничего не нужно. Если планы меняются, предупредите меня за 24 часа; при более поздней отмене и при пропуске сессия оплачивается полностью.",
       ],

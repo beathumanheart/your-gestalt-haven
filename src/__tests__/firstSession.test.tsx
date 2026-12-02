@@ -329,9 +329,9 @@ describe("the fee and cancellation figures", () => {
     const en = firstSessionEN.sections[0].paragraphs.join(" ");
     const ru = firstSessionRU.sections[0].paragraphs.join(" ");
 
-    expect(en).toContain("€40");
+    expect(en).toContain("€60");
     expect(en).toContain("€100");
-    expect(ru).toContain("40 до 100 €");
+    expect(ru).toContain("60 до 100 €");
     // The cancellation window, in both.
     expect(en).toContain("24 hours");
     expect(ru).toContain("24 часа");

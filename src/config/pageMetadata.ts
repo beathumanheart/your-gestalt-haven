@@ -120,10 +120,10 @@ export const AUTOMATIC_YES_TEXT: RouteText = {
 export const FIRST_SESSION_TEXT: RouteText = {
   titleEn: "The first session: what it costs and how it goes | Human Heart",
   descriptionEn:
-    "What a first counselling session with Genia costs (€40–100, your choice), what happens in the fifty minutes, and how it works if you are 16 or 17.",
+    "What a first counselling session with Genia costs (€60–100, your choice), what happens in the fifty minutes, and how it works if you are 16 or 17.",
   titleRu: "Первая встреча: сколько стоит и как проходит | Human Heart",
   descriptionRu:
-    "Сколько стоит первая встреча с Женей (40–100 €, сумму выбираете вы), что происходит за пятьдесят минут и как всё устроено, если вам 16 или 17.",
+    "Сколько стоит первая встреча с Женей (60–100 €, сумму выбираете вы), что происходит за пятьдесят минут и как всё устроено, если вам 16 или 17.",
 };
 
 export const LETTER_TEXT: RouteText = {

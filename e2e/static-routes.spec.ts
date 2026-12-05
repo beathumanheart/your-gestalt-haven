@@ -223,7 +223,7 @@ test.describe("the per-session offer", () => {
     expect(service, "no Service node in the served HTML").toBeTruthy();
     expect(service.offers).toMatchObject({
       "@type": "AggregateOffer",
-      lowPrice: "40",
+      lowPrice: "60",
       highPrice: "100",
       priceCurrency: "EUR",
     });

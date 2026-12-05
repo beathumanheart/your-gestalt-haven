@@ -90,6 +90,21 @@ describe("the production deploy", () => {
     }
   });
 
+  it("migrates before it prerenders, so the published HTML reads the new data", () => {
+    // The build snapshots live data into the HTML. Built before `db push`,
+    // the #93 deploy published the old €40 floor. Asserted on the steps that
+    // run, not the prose, and each must be found: -1 is not "earlier".
+    const steps = runs(deploy);
+    const at = (needle: string) => {
+      const i = steps.indexOf(needle);
+      expect(i, `deploy-production.yml no longer runs ${needle}`).toBeGreaterThan(-1);
+      return i;
+    };
+    const migrate = at("supabase db push");
+    expect(migrate, "migrations run after the E2E tests").toBeLessThan(at("npm run test:e2e"));
+    expect(migrate, "migrations run after the build").toBeLessThan(at("npm run build"));
+  });
+
   it("is still triggered by a push to main, not by a timer", () => {
     expect(deploy).toMatch(/on:\s*\n\s*push:/);
     expect(deploy).not.toContain("- cron:");

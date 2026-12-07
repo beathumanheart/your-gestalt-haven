@@ -45,8 +45,13 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
         {/* container-narrow (max-w-4xl) leaves 848px inside the padding at
             every desktop width, and the RU row needs 879px once the logo gap
             is fixed rather than collapsible — so the desktop bar gets one step
-            more room. Below md it is container-narrow exactly as before. */}
-        <nav className="mx-auto max-w-4xl md:max-w-5xl grid grid-cols-[auto_1fr_auto] items-center px-6 gap-x-[clamp(1.5rem,4vw,3.5rem)] md:gap-x-[max(32px,clamp(1.5rem,4vw,3.5rem))]">
+            more room. Below md it is container-narrow exactly as before.
+
+            The full row (links, switcher, CTA) only appears from lg. Between
+            md and lg (768–1023px) the RU row did not fit: "Обо мне" wrapped
+            and the CTA was pushed off-screen. That range uses the menu
+            button instead; header-fit.spec.ts checks every width. */}
+        <nav className="mx-auto max-w-4xl lg:max-w-5xl grid grid-cols-[auto_1fr_auto] items-center px-6 gap-x-[clamp(1.5rem,4vw,3.5rem)] lg:gap-x-[max(32px,clamp(1.5rem,4vw,3.5rem))]">
           <button
             onClick={() => navigateToSection("hero")}
             className="col-start-1 min-w-max flex items-center gap-2 font-display text-xl md:text-2xl font-medium text-foreground hover:text-primary transition-colors"
@@ -72,7 +77,7 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
             <span className="hidden sm:inline">Human Heart</span>
           </button>
 
-          <div className="col-start-2 hidden md:flex items-center gap-8">
+          <div className="col-start-2 hidden lg:flex items-center gap-8">
             {c.navItems.map((item) => (
               <button
                 key={item.sectionId}
@@ -88,13 +93,13 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
             {!hideSwitcher && <LanguageSwitcher />}
             <button
               onClick={() => { trackBookNowClick("header_desktop"); navigateToSection("contact"); }}
-              className="hidden md:block btn-primary text-sm py-2.5 px-6"
+              className="hidden lg:block btn-primary text-sm py-2.5 px-6"
             >
               {ctaLabel(c)}
             </button>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 text-foreground"
+              className="lg:hidden p-2 text-foreground"
               aria-label="Toggle menu"
             >
               <Menu className="w-6 h-6" />
@@ -105,7 +110,7 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
 
       {/* Mobile menu - portaled to body root so it's above everything */}
       {mobileOpen && createPortal(
-        <div className="fixed inset-0 z-[9999] bg-background flex flex-col items-center justify-center md:hidden animate-fade-in">
+        <div className="fixed inset-0 z-[9999] bg-background flex flex-col items-center justify-center lg:hidden animate-fade-in">
           <button
             onClick={() => setMobileOpen(false)}
             className="absolute top-6 right-6 p-2 text-foreground"

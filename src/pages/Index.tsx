@@ -4,6 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Approach from "@/components/Approach";
 import Services from "@/components/Services";
 import Credentials from "@/components/Credentials";
 import Contact from "@/components/Contact";
@@ -37,6 +38,7 @@ const Index = () => {
       <Header />
       <Hero />
       <About />
+      <Approach />
       <Credentials />
       <Services />
       <Contact />

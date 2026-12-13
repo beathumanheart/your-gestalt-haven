@@ -32,6 +32,7 @@ import { firstSessionEN, firstSessionRU, SECTION_IDS } from "@/content/firstSess
 import { takeEN, takeRU } from "@/content/take";
 import { navigationEN, navigationRU } from "@/content/navigation";
 import { SOCIAL_URLS } from "@/config/social";
+import { BOOK_URLS } from "@/config/books";
 import { CONTACT_EMAIL } from "@/content/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -69,6 +70,7 @@ const HEADINGS_EN = [
   "Before we meet",
   "The fifty minutes",
   "Afterwards",
+  "What Gestalt means, and two books",
   "What stays between us",
   "If you are 16 or 17",
   "How to begin",
@@ -79,6 +81,7 @@ const HEADINGS_RU = [
   "До встречи",
   "Пятьдесят минут",
   "После",
+  "Что такое гештальт и что почитать",
   "Что остаётся между нами",
   "Если вам 16 или 17",
   "Как начать",
@@ -108,7 +111,7 @@ describe("the article's structure", () => {
       expect(h1s[0]).toHaveTextContent(content.title);
     });
 
-    it(`${language}: seven h2 in the order the brief gives`, () => {
+    it(`${language}: eight h2 in the order the brief gives`, () => {
       renderArticle(language);
 
       const rendered = screen
@@ -116,8 +119,8 @@ describe("the article's structure", () => {
         .map((h) => h.textContent?.trim());
 
       // Against the literals above, not against the content module. The order
-      // as a list, never the count: seven headings in the wrong order, or
-      // seven wrong headings, both satisfy toHaveLength(7).
+      // as a list, never the count: eight headings in the wrong order, or
+      // eight wrong headings, both satisfy toHaveLength(8).
       expect(rendered).toEqual([...headings]);
     });
 
@@ -142,7 +145,7 @@ describe("the article's structure", () => {
       const approved = approvedCopy(language);
 
       // Not vacuous: an empty fixture would make the comparison meaningless.
-      expect(approved.length, `fixtures/firstSession.${language}.txt is empty`).toBe(17);
+      expect(approved.length, `fixtures/firstSession.${language}.txt is empty`).toBe(20);
       expect(rendered).toEqual(approved);
     });
 
@@ -159,6 +162,32 @@ describe("the article's structure", () => {
       expect(node!.firstElementChild?.tagName).toBe("H2");
     });
   }
+});
+
+describe("the book links (English only) come from config", () => {
+  it("en: each book links to BOOK_URLS in a new tab", () => {
+    renderArticle("en");
+
+    for (const [name, url] of [
+      ["Peeling the Onion", BOOK_URLS.feder],
+      ["Risking Being Alive", BOOK_URLS.starak],
+    ] as const) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", url);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
+  it("ru: names the Russian editions without linking out", () => {
+    const { container } = renderArticle("ru");
+
+    // The Russian editions have no verified place to link to, and the site
+    // does not host the books, so the Russian section has no outbound link.
+    const section = container.querySelector("section#gestalt")!;
+    expect(section).toHaveTextContent("Очищая луковицу");
+    expect(section.querySelectorAll("a")).toHaveLength(0);
+  });
 });
 
 describe("the three links come from config", () => {

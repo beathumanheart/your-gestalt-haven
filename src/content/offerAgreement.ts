@@ -8,9 +8,20 @@
  * ============================================================
  */
 
+/**
+ * A run of text that links to another page of the site. Only one target
+ * exists so far: the article on the first session, which the agreement points
+ * clients to. Resolved in OfferAgreementBody through langPath, so the Russian
+ * agreement links to the Russian article.
+ */
+export type AgreementLink = { text: string; link: "firstSession" };
+
+/** A paragraph: plain text, or text with a link in it. */
+export type AgreementParagraph = string | (string | AgreementLink)[];
+
 export interface Section {
   heading: string;
-  paragraphs?: string[];
+  paragraphs?: AgreementParagraph[];
   bullets?: string[];
 }
 
@@ -19,7 +30,7 @@ export interface Section {
  * Bump this whenever the wording below changes — an acceptance record is only
  * meaningful if it says which text was accepted.
  */
-export const TERMS_VERSION = "2026-08-18";
+export const TERMS_VERSION = "2026-12-13";
 
 export interface OfferAgreementContent {
   backLink: string;
@@ -92,6 +103,11 @@ export const offerAgreementEN: OfferAgreementContent = {
       heading: "7. Session Format",
       paragraphs: [
         "Sessions are held online, or occasionally in person by prior agreement. Duration — 50 minutes. Weekly sessions at the same time are recommended.",
+        [
+          "How the first session goes, how to prepare for it, and what Gestalt work is about are described in the article ",
+          { text: "The first session", link: "firstSession" },
+          ".",
+        ],
       ],
     },
   ],
@@ -162,6 +178,11 @@ export const offerAgreementRU: OfferAgreementContent = {
       heading: "7. Формат работы",
       paragraphs: [
         "Сессии проходят онлайн или, по предварительной договорённости, очно. Продолжительность — 50 минут. Рекомендуются еженедельные сессии в одно и то же время.",
+        [
+          "Как проходит первая встреча, как к ней подготовиться и что такое гештальт, рассказано в статье ",
+          { text: "«Первая встреча»", link: "firstSession" },
+          ".",
+        ],
       ],
     },
   ],

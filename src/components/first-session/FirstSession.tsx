@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SOCIAL_URLS } from "@/config/social";
 import { CONTACT_EMAIL } from "@/content/contact";
+import { BOOK_URLS } from "@/config/books";
 import {
   firstSessionEN,
   firstSessionRU,
@@ -64,6 +65,8 @@ const FirstSession = () => {
       offer: langPath("/offer-agreement"),
       email: `mailto:${CONTACT_EMAIL}`,
       telegram: SOCIAL_URLS.telegram,
+      feder: BOOK_URLS.feder,
+      starak: BOOK_URLS.starak,
     })[key];
 
   /** One inline run: plain text, an internal Link, or an external anchor. */
@@ -80,9 +83,9 @@ const FirstSession = () => {
       );
     }
 
-    // mailto: and Telegram both leave the app. Only the latter opens a tab,
-    // and only the latter needs the noopener pair.
-    const external = part.link === "telegram";
+    // mailto:, Telegram and the book links all leave the app. Only mailto:
+    // stays in this tab; the rest open a new one with the noopener pair.
+    const external = part.link !== "email";
     return (
       <a
         key={i}

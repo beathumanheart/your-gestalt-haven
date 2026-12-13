@@ -54,6 +54,22 @@ export const firstSessionEN: FirstSessionContent = {
   title: "The first session",
   sections: [
     {
+      id: "approach",
+      heading: "How I work, and what to read",
+      paragraphs: [
+        "Counselling is shared work: a collaboration between client and counsellor. Its aim is to find ways through the difficulties that are present in the client’s life.",
+        "I work in the Gestalt approach, a contemporary humanistic way of working. At its heart is a view of the person as a whole, where body, feeling and thought belong together.",
+        "Gestalt work explores how a person organises their life: what they do, and what they don’t do, that keeps life arranged the way it is.",
+        [
+          "If you would like to read before we meet, or alongside our work, two short books describe this from the client’s side: ",
+          { text: "Peeling the Onion", link: "feder" },
+          " by Bud Feder, and ",
+          { text: "Risking Being Alive", link: "starak" },
+          " by James Oldham, Tony Key and Yaro Starak. Both are practical, with small exercises to try on your own.",
+        ],
+      ],
+    },
+    {
       id: "cost",
       heading: "What it costs",
       paragraphs: [
@@ -87,21 +103,6 @@ export const firstSessionEN: FirstSessionContent = {
       paragraphs: [
         "One session commits you to nothing. Sometimes a person comes once, gets what they came for, and the work is complete. If we continue, the usual rhythm is weekly, at the same hour: up to ten sessions when one thing needs attention, or from six months onward when the question is how your life as a whole is taking shape.",
         "A first session can leave you tired, lighter, or unsettled for a day or two. That happens when something kept inside for a long time is said aloud.",
-      ],
-    },
-    {
-      id: "gestalt",
-      heading: "What Gestalt means, and two books",
-      paragraphs: [
-        "“Gestalt” is German for form, a shape seen as a whole. The word comes from the study of perception: roots, a trunk, branches and leaves are seen together, as a tree. One thing comes forward as the figure, and the rest becomes background. When interest moves on, a new figure forms and the old one recedes.",
-        "Gestalt work grew out of this in the early 1950s, through Fritz and Laura Perls and their colleagues. In a session it means paying attention to what is coming forward for you right now, and noticing where that movement stops. A clear figure, and the freedom to let it go when it is done, is what we look for together.",
-        [
-          "If you would like to read before we meet, or alongside our work, two short books describe this from the client’s side: ",
-          { text: "Peeling the Onion", link: "feder" },
-          " by Bud Feder, and ",
-          { text: "Risking Being Alive", link: "starak" },
-          " by James Oldham, Tony Key and Yaro Starak. Both are practical, with small exercises to try on your own.",
-        ],
       ],
     },
     {
@@ -153,6 +154,16 @@ export const firstSessionRU: FirstSessionContent = {
   title: "Первая встреча",
   sections: [
     {
+      id: "approach",
+      heading: "Как я работаю и что почитать",
+      paragraphs: [
+        "Терапия — это совместная работа, сотрудничество клиента и терапевта. Цель такой работы — поиск путей разрешения тех сложностей, которые существуют в жизни клиента.",
+        "Я работаю в гештальт-подходе — одном из современных направлений терапии. Основа метода — целостный подход к человеку, соединяющий телесное, эмоциональное и интеллектуальное начало.",
+        "В гештальт-терапии исследуется то, каким образом человек организует свою жизнь: что он делает и чего не делает для того, чтобы жизнь была устроена именно так, как она устроена.",
+        "Если хочется почитать до встречи или параллельно с работой, есть две небольшие книги, написанные для клиентов: «Очищая луковицу» Бада Федера и «Техники гештальт-терапии на каждый день. Рискните быть живым» Яро Старака, Тони Кея и Джеймса Олдхейма. Обе практичные, с небольшими упражнениями, которые можно пробовать самостоятельно.",
+      ],
+    },
+    {
       id: "cost",
       heading: "Сколько стоит",
       paragraphs: [
@@ -186,15 +197,6 @@ export const firstSessionRU: FirstSessionContent = {
       paragraphs: [
         "Одна встреча ни к чему не обязывает. Бывает, что человек приходит один раз, получает то, за чем пришёл, и на этом работа закончена. Если мы продолжаем, обычный ритм — раз в неделю в одно и то же время: до десяти встреч, когда внимания требует что-то одно, или от полугода и дальше, когда вопрос в том, как складывается жизнь целиком.",
         "После первой сессии бывает усталость, бывает облегчение, а иногда день-два внутри неспокойно. Так случается, когда вслух звучит то, что долго оставалось внутри.",
-      ],
-    },
-    {
-      id: "gestalt",
-      heading: "Что такое гештальт и что почитать",
-      paragraphs: [
-        "«Гештальт» по-немецки — форма, образ, увиденный целиком. Слово пришло из исследований восприятия: корни, ствол, ветви и листья складываются для взгляда в одно — в дерево. Что-то выходит на передний план и становится фигурой, остальное уходит в фон. Когда интерес смещается, складывается новая фигура, а прежняя отступает.",
-        "Гештальт-терапия выросла из этого наблюдения в начале 1950-х годов, в работе Фрица и Лауры Перлз и их коллег. На сессии это значит быть внимательными к тому, что выходит для вас на передний план сейчас, и замечать, где это движение останавливается. Ясная фигура и свобода отпустить её, когда она завершена, — то, что мы ищем вместе.",
-        "Если хочется почитать до встречи или параллельно с работой, есть две небольшие книги, написанные для клиентов: «Очищая луковицу» Бада Федера и «Техники гештальт-терапии на каждый день. Рискните быть живым» Яро Старака, Тони Кея и Джеймса Олдхейма. Обе практичные, с небольшими упражнениями, которые можно пробовать самостоятельно.",
       ],
     },
     {
@@ -235,11 +237,11 @@ export const firstSessionRU: FirstSessionContent = {
 
 /** The section order, which both languages share and the guard asserts on. */
 export const SECTION_IDS = [
+  "approach",
   "cost",
   "before",
   "session",
   "afterwards",
-  "gestalt",
   "confidentiality",
   "under-18",
   "begin",

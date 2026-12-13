@@ -66,22 +66,22 @@ const renderArticle = (language: "en" | "ru") => {
  * brief's order, and the content has to match them rather than define them.
  */
 const HEADINGS_EN = [
+  "How I work, and what to read",
   "What it costs",
   "Before we meet",
   "The fifty minutes",
   "Afterwards",
-  "What Gestalt means, and two books",
   "What stays between us",
   "If you are 16 or 17",
   "How to begin",
 ] as const;
 
 const HEADINGS_RU = [
+  "Как я работаю и что почитать",
   "Сколько стоит",
   "До встречи",
   "Пятьдесят минут",
   "После",
-  "Что такое гештальт и что почитать",
   "Что остаётся между нами",
   "Если вам 16 или 17",
   "Как начать",
@@ -145,7 +145,7 @@ describe("the article's structure", () => {
       const approved = approvedCopy(language);
 
       // Not vacuous: an empty fixture would make the comparison meaningless.
-      expect(approved.length, `fixtures/firstSession.${language}.txt is empty`).toBe(20);
+      expect(approved.length, `fixtures/firstSession.${language}.txt is empty`).toBe(21);
       expect(rendered).toEqual(approved);
     });
 
@@ -184,7 +184,7 @@ describe("the book links (English only) come from config", () => {
 
     // The Russian editions have no verified place to link to, and the site
     // does not host the books, so the Russian section has no outbound link.
-    const section = container.querySelector("section#gestalt")!;
+    const section = container.querySelector("section#approach")!;
     expect(section).toHaveTextContent("Очищая луковицу");
     expect(section.querySelectorAll("a")).toHaveLength(0);
   });
@@ -355,8 +355,14 @@ describe("the fee and cancellation figures", () => {
     // Not a derivation — the article states the terms in prose. This is the
     // tripwire the file header promises: if the published scale moves, this
     // fails and the prose has to be rewritten by a person.
-    const en = firstSessionEN.sections[0].paragraphs.join(" ");
-    const ru = firstSessionRU.sections[0].paragraphs.join(" ");
+    // By id, not by position: the cost section is no longer the first one.
+    const cost = (c: typeof firstSessionEN) => {
+      const section = c.sections.find((s) => s.id === "cost");
+      expect(section, "no section with id cost").toBeTruthy();
+      return section!.paragraphs.join(" ");
+    };
+    const en = cost(firstSessionEN);
+    const ru = cost(firstSessionRU);
 
     expect(en).toContain("€60");
     expect(en).toContain("€100");

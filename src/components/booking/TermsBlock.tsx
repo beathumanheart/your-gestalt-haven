@@ -84,7 +84,7 @@ const TermsLink = ({
         <p className="font-body text-xs text-muted-foreground">
           {t.termsVersionLabel} {TERMS_VERSION}
         </p>
-        <OfferAgreementBody content={content} />
+        <OfferAgreementBody content={content} linksInNewTab />
       </DialogContent>
     </Dialog>
   );

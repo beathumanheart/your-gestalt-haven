@@ -8,7 +8,8 @@
  */
 
 export interface HeroContent {
-  tagline: string;
+  /** Small line above the headline. Leave out when the headline already says it. */
+  tagline?: string;
   title1: string;
   title2: string;
   subtitle: string;
@@ -27,11 +28,10 @@ export const heroEN: HeroContent = {
 };
 
 export const heroRU: HeroContent = {
-  tagline: "Гештальт-терапия онлайн, на русском и английском",
-  title1: "Пространство,",
-  title2: "где можно дышать",
+  title1: "Гештальт-терапия онлайн",
+  title2: "на русском и английском",
   subtitle:
-    "Меня зовут Евгения Осколкова, я гештальт-терапевт. Работаю онлайн на русском и английском, где бы вы ни были, с теми, кто переживает горе, кризис, эмиграцию, трудности в отношениях или ищет смысл.",
+    "Меня зовут Евгения Осколкова. Работаю с теми, кто переживает горе, кризис, эмиграцию, трудности в отношениях или ищет смысл.",
   cta: "Записаться",
   learnMore: "Подробнее",
 };

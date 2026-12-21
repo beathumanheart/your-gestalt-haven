@@ -34,10 +34,7 @@ const Credentials = () => {
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-light text-foreground mb-6">
             {c.title1} <span className="italic">{c.title2}</span>
           </h2>
-          <p className="font-body text-muted-foreground max-w-2xl mx-auto">
-            {c.subtitle}
-          </p>
-          <p className="font-body text-foreground/80 max-w-2xl mx-auto mt-6 leading-relaxed">
+          <p className="font-body text-foreground/80 max-w-2xl mx-auto leading-relaxed">
             {c.intro}
           </p>
         </div>

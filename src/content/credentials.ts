@@ -24,7 +24,6 @@ export interface CredentialsContent {
   label: string;
   title1: string;
   title2: string;
-  subtitle: string;
   /** Experience, approach and where she is based. */
   intro: string;
 
@@ -40,8 +39,6 @@ export const credentialsEN: CredentialsContent = {
   label: "About Me",
   title1: "Training &",
   title2: "Background",
-  subtitle:
-    "I share what's professionally relevant and leave space for you to discover the rest through our work together.",
   intro:
     "I have been in practice since 2019, and spent over five years as a social worker in children's hospice and palliative care. That work deepened my understanding of grief, loss and family life. My approach is existential and humanistic, grounded in Gestalt. I live between Belgium and Portugal and work with people across countries and time zones.",
 
@@ -95,8 +92,6 @@ export const credentialsRU: CredentialsContent = {
   label: "Обо мне",
   title1: "Образование и",
   title2: "опыт",
-  subtitle:
-    "Я делюсь тем, что важно с профессиональной точки зрения, и оставляю пространство, чтобы остальное вы открыли вместе с терапией.",
   intro:
     "Практикую с 2019 года; больше пяти лет была социальным работником в детском хосписе и паллиативной помощи. Эта работа углубила моё понимание горя, утраты и семейной жизни. Мой подход экзистенциальный и гуманистический, с опорой на гештальт. Живу между Бельгией и Португалией и работаю с людьми из разных стран и часовых поясов.",
 

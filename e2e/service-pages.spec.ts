@@ -32,7 +32,7 @@ const ROUTES = SLUGS.flatMap((slug) =>
 );
 
 /** The head every un-generated path falls back to, i.e. index.html's. */
-const FALLBACK_TITLE = "Genia | Counselling &amp; Accompaniment";
+const FALLBACK_TITLE = "Gestalt Counsellor Online in English &amp; Russian | Genia";
 
 /** The prerendered body, with tags stripped so markup alone cannot satisfy an assertion. */
 const visibleText = (html: string): string => {

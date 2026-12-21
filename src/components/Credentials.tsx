@@ -1,13 +1,13 @@
-import { GraduationCap, Award, Shield, Sparkles } from "lucide-react";
+import { GraduationCap, Award, BookOpen, Shield, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { credentialsEN, credentialsRU } from "@/content/credentials";
-import { withGestaltTooltip } from "./GestaltTooltip";
 
 const Credentials = () => {
   const { language } = useLanguage();
   const c = language === "ru" ? credentialsRU : credentialsEN;
 
   const credentialGroups = [
+    { icon: BookOpen, ...c.training },
     { icon: GraduationCap, ...c.education },
     { icon: Shield, ...c.ethics },
     { icon: Sparkles, ...c.clinical },
@@ -37,10 +37,13 @@ const Credentials = () => {
           <p className="font-body text-muted-foreground max-w-2xl mx-auto">
             {c.subtitle}
           </p>
+          <p className="font-body text-foreground/80 max-w-2xl mx-auto mt-6 leading-relaxed">
+            {c.intro}
+          </p>
         </div>
 
         {/* Credentials Grid */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {credentialGroups.map((credential) => (
             <div
               key={credential.title}
@@ -69,7 +72,7 @@ const Credentials = () => {
                             rel="noopener noreferrer"
                             className="underline decoration-primary/50 underline-offset-4 hover:text-foreground transition-colors"
                           >
-                            {withGestaltTooltip(linkText)}
+                            {linkText}
                           </a>
                         );
                         if (idx === -1) return anchor;
@@ -82,7 +85,7 @@ const Credentials = () => {
                         );
                       })()
                     ) : (
-                      withGestaltTooltip(item.text)
+                      item.text
                     )}
                   </li>
                 ))}

@@ -49,6 +49,16 @@ const JOB_TITLE: Record<IdentityLang, string> = {
 };
 
 /**
+ * The name shown on each language's pages. The English side is first name only
+ * at Genia's request, and must stay that way: do not add a surname, an
+ * `alternateName` or a directory profile that carries one.
+ */
+const PERSON_NAME: Record<IdentityLang, string> = {
+  en: "Genia",
+  ru: "Евгения Осколкова",
+};
+
+/**
  * Subject-matter tags, per language.
  *
  * The RU side is built from the vocabulary already reviewed and shipping in
@@ -196,7 +206,7 @@ export const CREDENTIALS = [
   {
     "@type": "EducationalOccupationalCredential",
     credentialCategory: "degree",
-    name: "MA in Philosophy",
+    name: "MA in Semiotics",
     educationalLevel: "Master's degree",
     recognizedBy: UNIVERSITY_OF_TARTU,
   },
@@ -221,7 +231,7 @@ export const staticPersonNode = (lang: IdentityLang = "en") => ({
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": PERSON_ID,
-  name: "Genia",
+  name: PERSON_NAME[lang],
   jobTitle: JOB_TITLE[lang],
   url: `${SITE_URL}/en`,
   image: `${SITE_URL}/og-image-en.jpg`,

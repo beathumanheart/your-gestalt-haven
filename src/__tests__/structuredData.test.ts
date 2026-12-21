@@ -37,7 +37,7 @@ describe("credentials are only claimed when formally awarded", () => {
     expect(credentialNames).toEqual([
       "Diploma in Psychological Counselling",
       "MSc in Bioethics",
-      "MA in Philosophy",
+      "MA in Semiotics",
     ]);
   });
 

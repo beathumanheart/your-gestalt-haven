@@ -25,7 +25,10 @@ export interface CredentialsContent {
   title1: string;
   title2: string;
   subtitle: string;
+  /** Experience, approach and where she is based. */
+  intro: string;
 
+  training: CredentialGroup;
   education: CredentialGroup;
   ethics: CredentialGroup;
   clinical: CredentialGroup;
@@ -39,18 +42,28 @@ export const credentialsEN: CredentialsContent = {
   title2: "Background",
   subtitle:
     "I share what's professionally relevant and leave space for you to discover the rest through our work together.",
+  intro:
+    "I have been in practice since 2019, and spent over five years as a social worker in children's hospice and palliative care. That work deepened my understanding of grief, loss and family life. My approach is existential and humanistic, grounded in Gestalt. I live between Belgium and Portugal and work with people across countries and time zones.",
 
-  education: {
-    title: "Education",
+  training: {
+    title: "Training",
     items: [
-      { text: "Diploma in Psychological Counselling (Saint Petersburg, Russia)" },
-      { text: "MSc in Bioethics (KU Leuven, Belgium)" },
-      { text: "MA in Philosophy (University of Tartu, Estonia)" },
       {
-        text: "Training at International Institute of Gestalt, Montenegro (ongoing)",
+        text: "Gestalt therapy, Stage II, International Institute of Gestalt, Montenegro (300+ hours so far, ongoing)",
         link: "https://mig.institute/",
         linkText: "International Institute of Gestalt",
       },
+      { text: "Crisis and trauma in the Gestalt approach, same institute (200 hours)" },
+      { text: "Existential therapy, full two-level programme, Vilnius–Birštonas, Lithuania (3,350 hours, completed 2023)" },
+      { text: "Diploma in Psychological Counselling, Saint Petersburg (1,556 academic hours, 2026)" },
+    ],
+  },
+
+  education: {
+    title: "Academic Education",
+    items: [
+      { text: "MSc in Bioethics (KU Leuven, Belgium)" },
+      { text: "MA in Semiotics, Department of Philosophy (University of Tartu, Estonia)" },
     ],
   },
 
@@ -60,7 +73,8 @@ export const credentialsEN: CredentialsContent = {
       {
         text: "I work to the ethical standards published by the European Association for Gestalt Therapy (EAGT)",
       },
-      { text: "Weekly personal therapy and supervision" },
+      { text: "Weekly supervision" },
+      { text: "500+ hours of personal therapy (client-centred, Gestalt and psychoanalytic), plus group work" },
       { text: "I welcome everyone — all backgrounds, identities, and ways of being" },
     ],
   },
@@ -69,6 +83,7 @@ export const credentialsEN: CredentialsContent = {
     title: "Working Alongside",
     items: [
       { text: "If you are already working with a psychiatrist or doctor, I can work alongside that care — with your consent." },
+      { text: "I don't diagnose, prescribe or provide emergency help. If you are in acute crisis or having thoughts of suicide, please contact your local emergency services. When another specialist would serve you better, I will say so and refer you." },
     ],
   },
 
@@ -82,18 +97,28 @@ export const credentialsRU: CredentialsContent = {
   title2: "опыт",
   subtitle:
     "Я делюсь тем, что важно с профессиональной точки зрения, и оставляю пространство, чтобы остальное вы открыли вместе с терапией.",
+  intro:
+    "Практикую с 2019 года; больше пяти лет была социальным работником в детском хосписе и паллиативной помощи. Эта работа углубила моё понимание горя, утраты и семейной жизни. Мой подход экзистенциальный и гуманистический, с опорой на гештальт. Живу между Бельгией и Португалией и работаю с людьми из разных стран и часовых поясов.",
+
+  training: {
+    title: "Профессиональное обучение",
+    items: [
+      {
+        text: "Гештальт-терапия, вторая ступень, Международный институт гештальта, Черногория (уже более 300 часов, обучение продолжается)",
+        link: "https://mig.institute/",
+        linkText: "Международный институт гештальта",
+      },
+      { text: "Работа с кризисом и травмой в гештальт-подходе, тот же институт (200 часов)" },
+      { text: "Экзистенциальная терапия, полная двухуровневая программа, Вильнюс — Бирштонас, Литва (3350 часов, окончена в 2023 году)" },
+      { text: "Диплом психолога-консультанта, Санкт-Петербург (1556 академических часов, 2026)" },
+    ],
+  },
 
   education: {
-    title: "Образование",
+    title: "Академическое образование",
     items: [
-      { text: "Диплом психолога-консультанта (Санкт-Петербург, Россия)" },
       { text: "Магистр биоэтики (KU Leuven, Бельгия)" },
-      { text: "Магистр философии (Тартуский университет, Эстония)" },
-      {
-        text: "Обучение в Международном Институте Гештальта, Черногория (вторая ступень)",
-        link: "https://mig.institute/",
-        linkText: "Международном Институте Гештальта",
-      },
+      { text: "Магистр семиотики, отделение философии (Тартуский университет, Эстония)" },
     ],
   },
 
@@ -103,7 +128,8 @@ export const credentialsRU: CredentialsContent = {
       {
         text: "Работаю в соответствии с этическими стандартами, опубликованными Европейской ассоциацией гештальт-терапии (EAGT)",
       },
-      { text: "Еженедельная личная терапия и супервизии" },
+      { text: "Еженедельная супервизия" },
+      { text: "Более 500 часов личной терапии (клиент-центрированная терапия, гештальт, психоанализ), а также групповая работа" },
       { text: "Принимаю всех — любого происхождения, идентичности и способа быть" },
     ],
   },
@@ -112,6 +138,7 @@ export const credentialsRU: CredentialsContent = {
     title: "Совместная работа",
     items: [
       { text: "Если вы уже наблюдаетесь у психиатра или врача, я могу работать параллельно с этим лечением — с вашего согласия." },
+      { text: "Я не ставлю диагнозы, не назначаю лекарства и не оказываю экстренную помощь. Если у вас острое состояние или мысли о самоубийстве, обратитесь в экстренную службу там, где вы находитесь. Если вам больше подойдёт другой специалист, я скажу об этом и направлю к нему." },
     ],
   },
 

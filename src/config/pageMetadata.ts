@@ -57,7 +57,7 @@ export interface StaticRoute extends RouteText {
 
 export const OG_IMAGE_ALT: Record<MetaLang, string> = {
   en: "Genia — Gestalt counsellor",
-  ru: "Женя — психолог-консультант",
+  ru: "Евгения Осколкова — гештальт-терапевт",
 };
 
 export const OG_LOCALE: Record<MetaLang, string> = {
@@ -71,12 +71,12 @@ export const OG_LOCALE: Record<MetaLang, string> = {
  * The homepage text, and the fallback for any page that does not set its own.
  */
 export const HOME_TEXT: RouteText = {
-  titleEn: "Genia | Counselling & Accompaniment",
-  titleRu: "Genia | Психолог-консультант",
+  titleEn: "Gestalt Counsellor Online in English & Russian | Genia",
+  titleRu: "Гештальт-терапевт онлайн | Евгения Осколкова",
   descriptionEn:
-    "A warm, compassionate space for therapy. I offer short-term and long-term Gestalt counselling for grief, relationships, and life's existential questions.",
+    "Online counselling in English and Russian with Genia: grief, trauma, emigration, relationships and meaning. 50 minutes, €60–100.",
   descriptionRu:
-    "Тёплое пространство для терапии. Краткосрочное и долгосрочное гештальт-консультирование — горе, отношения, экзистенциальные вопросы.",
+    "Онлайн-консультации с Евгенией Осколковой на русском и английском: горе, травма, эмиграция, отношения, поиск смысла. 50 минут, €60–100.",
 };
 
 export const TAKE_TEXT: RouteText = {
@@ -194,6 +194,7 @@ export const BOOKING_CHANGEFREQ = "weekly";
 
 /** The columns of a session_types row that the page head is built from. */
 export interface BookingMetaSource {
+  slug?: string | null;
   name: string;
   name_ru?: string | null;
   description?: string | null;
@@ -206,6 +207,28 @@ export interface BookingMetaSource {
  */
 const DESCRIPTION_MAX = 155;
 
+/**
+ * Written descriptions for the published sessions, by slug.
+ *
+ * The row's own description is a paragraph for the page, so clamping it cut
+ * the head text off mid-sentence. A slug that is not here still falls back to
+ * the row. No figures: prices belong to the row, see structuredData.test.ts.
+ */
+const BOOKING_DESCRIPTIONS: Record<string, { en: string; ru: string }> = {
+  "individual-therapy": {
+    en: "One-to-one online sessions in English or Russian for grief, anxiety, crisis, emigration and life transitions. You choose the fee on a sliding scale.",
+    ru: "Индивидуальные онлайн-сессии на русском или английском: горе, тревога, кризис, эмиграция, перемены. Сумму на шкале выбираете вы.",
+  },
+  "relationship-interpersonal-therapy": {
+    en: "Online sessions for couples, relatives, friends or colleagues who want to understand each other better. In English or Russian, on a sliding scale.",
+    ru: "Онлайн-сессии для пар, родных, друзей и коллег, которые хотят лучше понимать друг друга. На русском или английском, сумму выбираете вы.",
+  },
+  "bioethical-consultation": {
+    en: "Talk through a hard question about treatment, consent or end-of-life care with a counsellor who holds an MSc in Bioethics from KU Leuven. Online.",
+    ru: "Обсудить трудный вопрос о лечении, согласии или уходе в конце жизни с магистром биоэтики (KU Leuven). Онлайн, на русском или английском.",
+  },
+};
+
 const clamp = (text: string) =>
   text.slice(0, DESCRIPTION_MAX).trimEnd() + (text.length > DESCRIPTION_MAX ? "…" : "");
 
@@ -214,6 +237,7 @@ const clamp = (text: string) =>
  * with a name but no description still gets its own title.
  */
 export const bookingRouteText = (session: BookingMetaSource | null | undefined): RouteText => {
+  const written = session?.slug ? BOOKING_DESCRIPTIONS[session.slug] : undefined;
   const russianDescription = session?.description_ru || session?.description || "";
 
   return {
@@ -223,12 +247,12 @@ export const bookingRouteText = (session: BookingMetaSource | null | undefined):
     titleRu: session
       ? `${session.name_ru || session.name} — Записаться к Жене | Human Heart`
       : "Записаться на сессию — Human Heart",
-    descriptionEn: session?.description
+    descriptionEn: written?.en ?? (session?.description
       ? clamp(session.description)
-      : "Book a therapy session with Genia.",
-    descriptionRu: russianDescription
+      : "Book a therapy session with Genia."),
+    descriptionRu: written?.ru ?? (russianDescription
       ? clamp(russianDescription)
-      : "Запись на терапевтическую сессию с Genia.",
+      : "Запись на терапевтическую сессию с Женей."),
   };
 };
 

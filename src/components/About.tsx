@@ -47,7 +47,7 @@ const About = () => {
                       <source srcSet={portraitWebp} type="image/webp" />
                       <img
                         src={portraitJpg}
-                        alt={language === "ru" ? "Женя, психолог-консультант" : "Genia, Gestalt counsellor"}
+                        alt={language === "ru" ? "Евгения Осколкова, гештальт-терапевт" : "Genia, Gestalt counsellor"}
                         width={640}
                         height={640}
                         loading="lazy"

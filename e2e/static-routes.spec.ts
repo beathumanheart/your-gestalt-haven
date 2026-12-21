@@ -22,8 +22,8 @@ import { test, expect } from "@playwright/test";
  */
 
 const INDEXABLE = [
-  { path: "/en", title: "Genia | Counselling &amp; Accompaniment" },
-  { path: "/ru", title: "Genia | Психолог-консультант" },
+  { path: "/en", title: "Gestalt Counsellor Online in English &amp; Russian | Genia" },
+  { path: "/ru", title: "Гештальт-терапевт онлайн | Евгения Осколкова" },
   { path: "/en/take", title: "Take with you — free material | Human Heart" },
   { path: "/ru/take", title: "Материалы — бесплатно | Human Heart" },
   {
@@ -48,7 +48,7 @@ const INDEXABLE = [
 ];
 
 /** The head every un-generated path falls back to, i.e. index.html's. */
-const FALLBACK_TITLE = "Genia | Counselling &amp; Accompaniment";
+const FALLBACK_TITLE = "Gestalt Counsellor Online in English &amp; Russian | Genia";
 
 test.describe("indexable routes are served, not faked", () => {
   for (const { path, title } of INDEXABLE) {

@@ -74,9 +74,9 @@ describe("renderRoutePage", () => {
     expect(html).toContain('content="https://humanheart.life/og-image-ru.jpg"');
     expect(html).toContain('<meta property="og:locale" content="ru_RU" />');
     expect(html).toContain('<meta property="og:locale:alternate" content="en_US" />');
-    expect(html).toContain("Психолог-консультант");
+    expect(html).toContain("Гештальт-терапевт онлайн");
     // The English default must not survive anywhere in the head.
-    expect(html).not.toContain("Counselling &amp; Accompaniment");
+    expect(html).not.toContain("Gestalt Counsellor Online");
   });
 
   it("leaves the body's module script alone, so the page still boots the SPA", () => {

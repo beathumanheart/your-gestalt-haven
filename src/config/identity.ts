@@ -134,7 +134,7 @@ const UNIVERSITY_OF_TARTU = {
 } as const;
 
 /**
- * The Saint Petersburg institute that awarded the retraining diploma.
+ * The Saint Petersburg institute that awarded the counselling diploma.
  *
  * `name` is deliberately absent, and a node carrying a url and no name
  * asserts less than a node carrying a wrong one. The site's own tagline is
@@ -192,7 +192,7 @@ export const CREDENTIALS = [
   {
     "@type": "EducationalOccupationalCredential",
     credentialCategory: "diploma",
-    name: "Professional retraining diploma in psychology",
+    name: "Diploma in Psychological Counselling",
     educationalLevel: "Diploma",
     recognizedBy: SPB_COUNSELLING_INSTITUTE,
   },

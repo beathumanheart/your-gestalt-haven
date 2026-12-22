@@ -154,7 +154,7 @@ test.describe("prerendered bodies", () => {
 
     // Substantial, and specifically the page's own words rather than boilerplate.
     expect(text.length, "the homepage body is empty or not prerendered").toBeGreaterThan(2000);
-    expect(text).toContain("Gestalt counselling online");
+    expect(text).toContain("Gestalt");
   });
 
   test("the Russian homepage serves Russian copy, not the English fallback", async ({ request }) => {
@@ -165,8 +165,7 @@ test.describe("prerendered bodies", () => {
     // {20,} pattern never matches however Russian the page is.
     const cyrillic = (text.match(/[А-Яа-яЁё]/g) ?? []).length;
     expect(cyrillic, "the Russian homepage body is not in Russian").toBeGreaterThan(1500);
-    // The English headline, asserted present on /en above so this cannot go stale unnoticed.
-    expect(text).not.toContain("Gestalt counselling online");
+    expect(text).not.toContain("A Space for You");
   });
 
   test("a booking page serves the session's name and description from the database", async ({

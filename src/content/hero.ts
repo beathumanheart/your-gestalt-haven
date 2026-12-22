@@ -8,8 +8,6 @@
  */
 
 export interface HeroContent {
-  /** Small line above the headline. Leave out when the headline already says it. */
-  tagline?: string;
   title1: string;
   title2: string;
   subtitle: string;
@@ -18,11 +16,10 @@ export interface HeroContent {
 }
 
 export const heroEN: HeroContent = {
-  tagline: "Gestalt counselling online, in English and Russian",
-  title1: "A Space for You",
-  title2: "to Breathe",
+  title1: "Gestalt counselling online",
+  title2: "in English and Russian",
   subtitle:
-    "I'm Genia, a counsellor working online in English and Russian, wherever you are. I work with people living through grief, crisis, emigration, relationship difficulties and questions of meaning.",
+    "I'm Genia. I work with people living through grief, crisis, emigration, relationship difficulties and questions of meaning.",
   cta: "Begin Your Journey",
   learnMore: "Learn More",
 };

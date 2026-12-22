@@ -41,14 +41,6 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 container-narrow text-center px-6 pt-20">
-        {c.tagline && (
-          <div className="opacity-0 animate-fade-up">
-            <p className="font-body text-sm md:text-base uppercase tracking-[0.3em] text-primary mb-6">
-              {c.tagline}
-            </p>
-          </div>
-        )}
-        
         <h1 className="opacity-0 animate-fade-up delay-100 font-display text-4xl md:text-6xl lg:text-7xl font-light text-foreground leading-tight mb-8">
           {c.title1} <br />
           <span className="italic font-normal text-primary">{c.title2}</span>

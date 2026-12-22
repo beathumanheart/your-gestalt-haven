@@ -8,6 +8,8 @@
  */
 
 export interface HeroContent {
+  /** Describes the background photo to screen readers and image search. */
+  imageAlt: string;
   tagline: string;
   title1: string;
   title2: string;
@@ -17,6 +19,7 @@ export interface HeroContent {
 }
 
 export const heroEN: HeroContent = {
+  imageAlt: "Warm, inviting therapy space with soft natural light",
   tagline: "Gestalt counselling online, in English and Russian",
   title1: "A Space for You",
   title2: "to Breathe",
@@ -27,6 +30,7 @@ export const heroEN: HeroContent = {
 };
 
 export const heroRU: HeroContent = {
+  imageAlt: "Тёплое, уютное пространство для терапии с мягким дневным светом",
   tagline: "Гештальт-терапия онлайн, на русском и английском",
   title1: "Пространство,",
   title2: "где можно дышать",

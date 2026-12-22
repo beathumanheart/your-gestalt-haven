@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { injectSiteJsonLd } from "./scripts/static-site/jsonLd";
-import { staticSite } from "./scripts/static-site/plugin";
+import { previewFallback, staticSite } from "./scripts/static-site/plugin";
 
 /**
  * The JSON-LD in index.html is static so non-JS crawlers can read it, which
@@ -28,6 +28,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     siteJsonLd(),
     staticSite(),
+    previewFallback(),
     mode === "development" && componentTagger(),
   ].filter(Boolean),
   resolve: {

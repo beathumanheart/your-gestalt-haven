@@ -31,7 +31,7 @@ const ROUTES = SLUGS.flatMap((slug) =>
   (["en", "ru"] as const).map((lang) => ({ slug, lang, path: `/${lang}/book/${slug}` })),
 );
 
-/** The head every un-generated path falls back to, i.e. index.html's. */
+/** The head every un-generated path falls back to, i.e. 404.html's. */
 const FALLBACK_TITLE = "Gestalt Counsellor Online in English &amp; Russian | Genia";
 
 /** The prerendered body, with tags stripped so markup alone cannot satisfy an assertion. */

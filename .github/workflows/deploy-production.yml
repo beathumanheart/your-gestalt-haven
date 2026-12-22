@@ -130,9 +130,6 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
 
-      - name: Copy index.html to 404.html for SPA routing
-        run: cp dist/index.html dist/404.html
-
       - name: Deploy to GitHub Pages (production)
         uses: peaceiris/actions-gh-pages@v4
         with:

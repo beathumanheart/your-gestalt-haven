@@ -19,7 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { loadEnv, type Plugin, type ResolvedConfig } from "vite";
-import { LANGS } from "../../src/config/pageMetadata";
+import { HOME_TEXT, LANGS } from "../../src/config/pageMetadata";
 import { collectRoutes, type GeneratedRoute, type SessionRow } from "./routes";
 import { assertNoForbiddenPaths, renderRoutePage, renderSitemap } from "./render";
 import { buildServiceNode } from "../../src/config/serviceNode";
@@ -153,6 +153,23 @@ export const staticSite = (): Plugin => {
         }
       }
 
+      // The untouched template becomes 404.html, which is what the host serves
+      // for every path without a file: /admin, the private /s/ and /c/ links,
+      // mistyped URLs. Written here, and not copied from index.html in the
+      // deploy workflows, because index.html is about to become the homepage:
+      // a copy would hand those paths its canonical and its text.
+      fs.writeFileSync(path.join(outDir, "404.html"), template, "utf8");
+
+      // "/" shows the English homepage, so it carries that page's head. The
+      // canonical names /en, which is what folds the two addresses into one:
+      // this host cannot send a redirect.
+      fs.writeFileSync(
+        templatePath,
+        renderRoutePage(template, { canonicalPath: "/en", lang: "en", text: HOME_TEXT }),
+        "utf8",
+      );
+      targets.push({ file: templatePath, urlPath: "/" });
+
       const lastmod = new Date().toISOString().slice(0, 10);
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap(routes, lastmod), "utf8");
 
@@ -166,6 +183,31 @@ export const staticSite = (): Plugin => {
     },
   };
 };
+
+/**
+ * Makes `vite preview` answer like the host: a path with no file gets 404.html.
+ *
+ * Left alone, preview falls back to index.html, which is the prerendered
+ * homepage. The e2e suite runs against preview, so it would be testing
+ * /admin and /s/ on a document that production never serves there.
+ */
+export const previewFallback = (): Plugin => ({
+  name: "static-site-preview-fallback",
+
+  configurePreviewServer(server) {
+    const outDir = path.resolve(server.config.root, server.config.build.outDir);
+
+    server.middlewares.use((req, _res, next) => {
+      const { pathname, search } = new URL(req.url ?? "/", "http://preview");
+      const isRoute = pathname !== "/" && path.extname(pathname) === "";
+
+      if (isRoute && !fs.existsSync(path.join(outDir, `${pathname}.html`))) {
+        req.url = `/404.html${search}`;
+      }
+      next();
+    });
+  },
+});
 
 /**
  * Fills in the body of every generated page.

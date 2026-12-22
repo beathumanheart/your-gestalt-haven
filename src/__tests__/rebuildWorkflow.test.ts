@@ -68,6 +68,15 @@ describe("the scheduled rebuild", () => {
     expect(rebuild).toContain("cancel-in-progress: false");
   });
 
+  it("leaves 404.html to the build, like the deploy", () => {
+    // index.html is the prerendered homepage with a canonical to /en. Copied
+    // over 404.html, it would put both on /admin and the private /s/ links.
+    for (const yaml of [rebuild, deploy]) {
+      expect(runs(yaml)).toContain("npm run build");
+      expect(runs(yaml)).not.toContain("404.html");
+    }
+  });
+
   it("keeps the checks, because nobody is watching when it runs", () => {
     for (const step of ["npm run lint", "npm run typecheck", "npm run test", "npm run build"]) {
       expect(rebuild, `the rebuild skips ${step}`).toContain(step);

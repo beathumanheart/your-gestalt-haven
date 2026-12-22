@@ -24,7 +24,7 @@ const Hero = () => {
             lands on, so it is fetched at high priority and never lazily. */}
         <img
           src={heroImage}
-          alt="Warm, inviting therapy space with soft natural light"
+          alt={c.imageAlt}
           width={1920}
           height={1080}
           // Lowercase, via spread: React 18.3 does not map the camelCase
@@ -41,15 +41,16 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 container-narrow text-center px-6 pt-20">
-        <div className="opacity-0 animate-fade-up">
-          <p className="font-body text-sm md:text-base uppercase tracking-[0.3em] text-primary mb-6">
+        {/* The tagline sits inside the h1 because it is the part that says what
+            this page is about; the large line alone does not. */}
+        <h1 className="mb-8">
+          <span className="block opacity-0 animate-fade-up font-body font-normal text-sm md:text-base uppercase tracking-[0.3em] text-primary mb-6">
             {c.tagline}
-          </p>
-        </div>
-        
-        <h1 className="opacity-0 animate-fade-up delay-100 font-display text-4xl md:text-6xl lg:text-7xl font-light text-foreground leading-tight mb-8">
-          {c.title1} <br />
-          <span className="italic font-normal text-primary">{c.title2}</span>
+          </span>{" "}
+          <span className="block opacity-0 animate-fade-up delay-100 font-display text-4xl md:text-6xl lg:text-7xl font-light text-foreground leading-tight">
+            {c.title1} <br />
+            <span className="italic font-normal text-primary">{c.title2}</span>
+          </span>
         </h1>
         
         <p className="opacity-0 animate-fade-up delay-200 font-body text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">

@@ -15,7 +15,7 @@ import { test, expect } from "@playwright/test";
  * path, real file or not, so an `expect(status).toBe(200)` would pass even if
  * the build wrote no files at all — which is the whole bug these tests exist
  * to catch. The discriminator is the served *head*: a path with no file of
- * its own falls back to index.html and carries the English homepage's title,
+ * its own falls back to 404.html and carries the English homepage's title,
  * so asserting each route's own title is what distinguishes a real file from
  * the fallback. The status itself is only checkable against the real host,
  * and is recorded in issue #48.
@@ -47,7 +47,7 @@ const INDEXABLE = [
   { path: "/ru/offer-agreement", title: "Договор оферты | Human Heart" },
 ];
 
-/** The head every un-generated path falls back to, i.e. index.html's. */
+/** The head every un-generated path falls back to, i.e. 404.html's. */
 const FALLBACK_TITLE = "Gestalt Counsellor Online in English &amp; Russian | Genia";
 
 test.describe("indexable routes are served, not faked", () => {
@@ -86,10 +86,42 @@ test.describe("indexable routes are served, not faked", () => {
   test("a booking page carries the session's own title, from the database", async ({ request }) => {
     const html = await (await request.get("/en/book/individual-therapy")).text();
 
-    expect(html).toContain("Book with Genia | Human Heart");
+    expect(html).toContain("<title>Individual Counselling Online | Genia, Human Heart</title>");
     expect(html).toContain(
       '<link rel="canonical" href="https://humanheart.life/en/book/individual-therapy" />',
     );
+  });
+});
+
+test.describe("the plain address", () => {
+  test("/ carries the homepage's text and points at /en", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+
+    expect(html).toContain('<link rel="canonical" href="https://humanheart.life/en" />');
+    expect(html).toContain('hreflang="ru" href="https://humanheart.life/ru"');
+    expect(html).toContain("<!-- prerendered -->");
+    expect(html).toContain("A Space for You");
+  });
+
+  test("404.html is the bare app, with nothing of the homepage's", async ({ request }) => {
+    // Served for /admin and the private /s/ and /c/ links, so a canonical or
+    // a body here would be claimed by every one of them.
+    const html = await (await request.get("/404.html")).text();
+
+    expect(html).toContain('<div id="root"></div>');
+    expect(html).not.toContain('rel="canonical"');
+  });
+});
+
+test.describe("the language switch", () => {
+  test("is a link to the same page in the other language, in the served HTML", async ({
+    request,
+  }) => {
+    const en = await (await request.get("/en/take")).text();
+    const ru = await (await request.get("/ru/take")).text();
+
+    expect(en).toMatch(/<a [^>]*href="\/ru\/take"[^>]*>RU<\/a>/);
+    expect(ru).toMatch(/<a [^>]*href="\/en\/take"[^>]*>EN<\/a>/);
   });
 });
 

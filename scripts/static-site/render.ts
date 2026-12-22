@@ -6,7 +6,7 @@
  * route, and builds the sitemap that points at them.
  *
  * Why this exists: the site is a client-rendered SPA on GitHub Pages,
- * which has no rewrite rules. The deploy copies index.html to 404.html
+ * which has no rewrite rules. The build writes the bare template to 404.html
  * so a reader at /en gets the right page — but the status line still
  * says 404, and Googlebot believes the status line, not the pixels.
  * Every URL in the sitemap was being served as a 404. Writing a real
@@ -29,6 +29,7 @@ import {
 } from "../../src/config/pageMetadata";
 import {
   PERSON_ID,
+  PERSON_NAME,
   SERVICE_ID,
   staticPersonNode,
   staticServiceNode,
@@ -256,6 +257,7 @@ export const renderRoutePage = (template: string, spec: PageSpec): string => {
   );
 
   html = setMeta(html, "name", "description", description);
+  html = setMeta(html, "name", "author", PERSON_NAME[lang]);
 
   html = setMeta(html, "property", "og:title", title);
   html = setMeta(html, "property", "og:description", description);

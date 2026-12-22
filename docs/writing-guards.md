@@ -38,7 +38,7 @@ indexable route — the precise bug being that those routes had returned 404.
 But `vite preview` answers **200 for every path**, real file or not, so the
 assertions would have passed had the build written no files at all. The real
 discriminator was the served `<head>`: an un-generated path falls back to
-`index.html` and carries the English homepage's title.
+`404.html` and carries the English homepage's title.
 
 ### 3. `alumniOf` pinned by exact list
 

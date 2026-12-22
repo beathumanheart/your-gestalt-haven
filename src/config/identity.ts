@@ -53,7 +53,7 @@ const JOB_TITLE: Record<IdentityLang, string> = {
  * at Genia's request, and must stay that way: do not add a surname, an
  * `alternateName` or a directory profile that carries one.
  */
-const PERSON_NAME: Record<IdentityLang, string> = {
+export const PERSON_NAME: Record<IdentityLang, string> = {
   en: "Genia",
   ru: "Евгения Осколкова",
 };

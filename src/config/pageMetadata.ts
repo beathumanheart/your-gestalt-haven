@@ -229,6 +229,26 @@ const BOOKING_DESCRIPTIONS: Record<string, { en: string; ru: string }> = {
   },
 };
 
+/**
+ * Written titles for the published sessions, by slug. They name what someone
+ * would search for, and that it is online. A slug that is not here falls back
+ * to the row's name. The surname appears in Russian only.
+ */
+const BOOKING_TITLES: Record<string, { en: string; ru: string }> = {
+  "individual-therapy": {
+    en: "Individual Counselling Online | Genia, Human Heart",
+    ru: "Индивидуальная терапия онлайн | Евгения Осколкова",
+  },
+  "relationship-interpersonal-therapy": {
+    en: "Relationship & Couples Counselling Online | Human Heart",
+    ru: "Консультации по отношениям онлайн | Human Heart",
+  },
+  "bioethical-consultation": {
+    en: "Bioethics Consultation Online | Human Heart",
+    ru: "Биоэтическая консультация онлайн | Human Heart",
+  },
+};
+
 const clamp = (text: string) =>
   text.slice(0, DESCRIPTION_MAX).trimEnd() + (text.length > DESCRIPTION_MAX ? "…" : "");
 
@@ -238,15 +258,16 @@ const clamp = (text: string) =>
  */
 export const bookingRouteText = (session: BookingMetaSource | null | undefined): RouteText => {
   const written = session?.slug ? BOOKING_DESCRIPTIONS[session.slug] : undefined;
+  const title = session?.slug ? BOOKING_TITLES[session.slug] : undefined;
   const russianDescription = session?.description_ru || session?.description || "";
 
   return {
-    titleEn: session
-      ? `${session.name} — Book with Genia | Human Heart`
-      : "Book a session — Human Heart",
-    titleRu: session
-      ? `${session.name_ru || session.name} — Записаться к Жене | Human Heart`
-      : "Записаться на сессию — Human Heart",
+    titleEn: title?.en ?? (session
+      ? `${session.name} | Human Heart`
+      : "Book a session — Human Heart"),
+    titleRu: title?.ru ?? (session
+      ? `${session.name_ru || session.name} | Human Heart`
+      : "Записаться на сессию — Human Heart"),
     descriptionEn: written?.en ?? (session?.description
       ? clamp(session.description)
       : "Book a therapy session with Genia."),

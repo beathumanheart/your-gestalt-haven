@@ -42,7 +42,7 @@ Language context is provided via `src/contexts/LanguageContext.tsx` (`useLanguag
 
 ### Static page generation (SEO)
 The app is client-rendered and deployed to GitHub Pages, which has no rewrite
-rules. The deploy copies `index.html` to `404.html` so the SPA fallback renders
+rules. The bare app is published as `404.html` so the SPA fallback renders
 the right page — but the response status is still 404, and crawlers believe the
 status, not the rendered pixels. For a long time every URL in the sitemap was
 served as a 404, so only `/` was ever indexed.
@@ -61,6 +61,10 @@ head, which is the part that was missing.
 - `scripts/static-site/render.ts` is pure (string in, string out) and throws if
   a tag it must replace is missing from `index.html`, so renaming a meta tag
   fails the build instead of silently shipping the homepage's head everywhere.
+- `/` is the English homepage prerendered, with its canonical on `/en` (this
+  host cannot redirect). `404.html` is written by the plugin from the untouched
+  template: never copy `index.html` over it, or `/admin` and the private `/s/`
+  and `/c/` links inherit the homepage's canonical and text.
 - Every path is checked against `FORBIDDEN_PATH_SEGMENTS` before anything is
   written: `/s/` and `/c/` slugs are capability tokens for video rooms, so
   writing a file at one would publish the room. See

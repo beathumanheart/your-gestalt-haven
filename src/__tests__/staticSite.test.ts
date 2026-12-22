@@ -90,6 +90,16 @@ describe("renderRoutePage", () => {
     expect(html).toMatch(/<script type="module"[^>]*src="\/[^"]+"/);
   });
 
+  it("names the author in the language of the page", () => {
+    const authorOf = (lang: "en" | "ru") =>
+      renderRoutePage(template, { canonicalPath: `/${lang}`, lang, text: HOME_TEXT }).match(
+        /<meta name="author" content="([^"]*)"/,
+      )?.[1];
+
+    expect(authorOf("en")).toBe("Genia");
+    expect(authorOf("ru")).toBe("Евгения Осколкова");
+  });
+
   it("escapes a title rather than letting it break out of the tag", () => {
     const html = renderRoutePage(template, {
       canonicalPath: "/en/book/x",
@@ -458,7 +468,8 @@ describe("the six service routes", () => {
         text: bookingRouteText(session),
       });
 
-      expect(html).toContain(session.name);
+      const title = html.match(/<title>([^<]*)<\/title>/)![1];
+      expect(title).toMatch(/Online \| .*Human Heart$/);
       expect(html).not.toContain(`<title>${HOME_TEXT.titleEn}</title>`);
     }
   });

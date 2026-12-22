@@ -80,7 +80,7 @@ export const credentialsEN: CredentialsContent = {
     title: "Working Alongside",
     items: [
       { text: "If you are already working with a psychiatrist or doctor, I can work alongside that care — with your consent." },
-      { text: "I don't diagnose, prescribe or provide emergency help. If you are in acute crisis, please contact your local emergency services. When another specialist would serve you better, I will say so and refer you." },
+      { text: "I don't diagnose, prescribe or provide emergency help. When another specialist would serve you better, I will say so and refer you." },
     ],
   },
 
@@ -133,7 +133,7 @@ export const credentialsRU: CredentialsContent = {
     title: "Совместная работа",
     items: [
       { text: "Если вы уже наблюдаетесь у психиатра или врача, я могу работать параллельно с этим лечением — с вашего согласия." },
-      { text: "Я не ставлю диагнозы, не назначаю лекарства и не оказываю экстренную помощь. Если у вас острое состояние, обратитесь в экстренную службу там, где вы находитесь. Если вам больше подойдёт другой специалист, я скажу об этом и направлю к нему." },
+      { text: "Я не ставлю диагнозы, не назначаю лекарства и не оказываю экстренную помощь. Если вам больше подойдёт другой специалист, я скажу об этом и направлю к нему." },
     ],
   },
 

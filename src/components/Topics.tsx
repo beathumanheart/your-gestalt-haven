@@ -31,8 +31,8 @@ const TopicPanel = ({ topic, c, price }: { topic: Topic; c: TopicsContent; price
   const own = ownEntry(topic.own, language);
 
   return (
-    <div className="grid lg:grid-cols-[0.95fr_1fr_1fr] gap-3">
-      <ul className={`${CARD} bg-card font-display text-[19px] leading-snug`}>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-[0.95fr_1fr_1fr] gap-3">
+      <ul className={`${CARD} bg-card font-display text-[19px] leading-snug sm:max-lg:col-span-2`}>
         {topic.lines.map((line) => (
           <li key={line}>{line}</li>
         ))}

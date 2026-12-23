@@ -21,7 +21,7 @@ const Shelf = () => {
         <h2 className="heading-section">{c.title}</h2>
         <p className="text-lg text-muted-foreground mt-3">{c.intro}</p>
         <ul
-          className={`grid sm:grid-cols-2 gap-x-9 gap-y-11 mt-8 ${cards.length > 2 ? "lg:grid-cols-3" : ""}`}
+          className={`grid gap-x-6 lg:gap-x-9 gap-y-11 mt-8 ${cards.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
         >
           {cards.map((item) => (
             <li key={item.slug} className="flex flex-col items-start gap-2.5">
@@ -43,7 +43,7 @@ const Shelf = () => {
         <div className="wrap band">
           <h2 className="heading-section">{take.coursesTitle}</h2>
           <p className="text-lg text-on-olive-soft mt-4">{take.coursesIntro}</p>
-          <ul className="grid md:grid-cols-2 gap-x-[72px] gap-y-14 mt-10">
+          <ul className="grid sm:grid-cols-2 gap-x-[clamp(28px,5vw,72px)] gap-y-14 mt-10">
             {bySlug(c.courses).map((item) => (
               <li key={item.slug} className="flex flex-col items-start">
                 <div className="w-full max-w-[280px]">

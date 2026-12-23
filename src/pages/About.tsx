@@ -25,11 +25,14 @@ const About = () => {
       <PageMeta {...ABOUT_TEXT} canonicalPath={`/${language}/about`} />
       <Header />
       <main className="pt-20 lg:pt-24">
-        <section className="wrap pt-6 pb-16 lg:pb-24 grid lg:grid-cols-[1fr_1.25fr] gap-x-[72px] gap-y-10 items-center">
-          <picture className="block w-full max-w-[480px]">
+        <section className="wrap intro intro-photo-first pt-6 pb-16 lg:pb-24">
+          <h1 className="intro-title font-normal text-[clamp(26px,8vw,46px)] lg:text-[clamp(46px,4.6vw,68px)] leading-[1.06] tracking-[-0.025em] text-balance">
+            {c.title}
+          </h1>
+          <picture className="intro-photo block w-full max-w-[480px]">
             <source
               srcSet={`${portraitWebp} 560w, ${portraitWebpLarge} 960w`}
-              sizes="(min-width: 1024px) 440px, 90vw"
+              sizes="(min-width: 1100px) 440px, 40vw"
               type="image/webp"
             />
             <img
@@ -39,13 +42,10 @@ const About = () => {
               height={671}
               {...{ fetchpriority: "high" }}
               decoding="async"
-              className="w-full aspect-[5/6] object-cover rounded-[clamp(20px,2.2vw,32px)]"
+              className="w-full aspect-[3/4] sm:aspect-[5/6] object-cover rounded-[clamp(16px,2.2vw,32px)]"
             />
           </picture>
-          <div className="flex flex-col items-start gap-5 max-w-[620px]">
-            <h1 className="font-normal text-[clamp(38px,4.6vw,68px)] leading-[1.06] tracking-[-0.025em] text-balance">
-              {c.title}
-            </h1>
+          <div className="intro-body flex flex-col items-start gap-5 max-w-[620px]">
             <p className="text-[21px] leading-relaxed">{c.lead}</p>
             {c.paragraphs.map((p) => (
               <p key={p} className="text-[19px] leading-relaxed text-muted-foreground">
@@ -62,7 +62,7 @@ const About = () => {
         </section>
 
         <section className="panel bg-secondary">
-          <div className="wrap band grid lg:grid-cols-[1fr_1.25fr] gap-x-[72px] gap-y-6">
+          <div className="wrap band grid md:grid-cols-[1fr_1.25fr] gap-x-[clamp(32px,5vw,72px)] gap-y-6">
             <h2 className="heading-section">{c.talkTitle}</h2>
             <div className="space-y-4 text-[19px] leading-relaxed text-foreground/85 max-w-[620px]">
               {c.talk.map((p) => (
@@ -72,7 +72,7 @@ const About = () => {
           </div>
         </section>
 
-        <section id="credentials" className="wrap band grid lg:grid-cols-[1fr_1.25fr] gap-x-[72px] gap-y-8 scroll-mt-10">
+        <section id="credentials" className="wrap band grid md:grid-cols-[1fr_1.25fr] gap-x-[clamp(32px,5vw,72px)] gap-y-8 scroll-mt-10">
           <div>
             <h2 className="heading-section">{c.knowMoreTitle}</h2>
             <p className="text-lg text-muted-foreground mt-4">{c.knowMoreLead}</p>

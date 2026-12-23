@@ -43,7 +43,7 @@ const Band = ({ c }: { c: GetInTouchContent }) => {
   return (
     <div
       data-testid="get-in-touch"
-      className="wrap band grid lg:grid-cols-[1.35fr_1fr] gap-x-[72px] gap-y-8 items-center"
+      className="wrap band grid md:grid-cols-[1.35fr_1fr] gap-x-[clamp(32px,5vw,72px)] gap-y-8 items-center"
     >
       <div className="max-w-[620px]">
         <h2 className="heading-section">{c.heading}</h2>

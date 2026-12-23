@@ -47,7 +47,7 @@ const WaitlistForm = ({ source }: { source: SignupSource }) => {
       <label htmlFor="waitlist-email" className="block font-semibold text-[17px] mb-2">
         {c.label}
       </label>
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col lg:flex-row gap-3">
         <input
           id="waitlist-email"
           type="email"
@@ -60,7 +60,7 @@ const WaitlistForm = ({ source }: { source: SignupSource }) => {
           onChange={(event) => setEmail(event.target.value)}
           /* Both markers, see analyticsPrivacy.test.tsx. */
           data-ph-no-capture
-          className="ph-no-capture flex-1 min-w-0 min-h-[52px] px-5 rounded-full border border-muted-foreground/60 bg-card text-foreground text-[17px] placeholder:text-muted-foreground disabled:opacity-60"
+          className="ph-no-capture lg:flex-1 min-w-0 min-h-[52px] px-5 rounded-full border border-muted-foreground/60 bg-card text-foreground text-[17px] placeholder:text-muted-foreground disabled:opacity-60"
         />
         <button type="submit" disabled={sending} className="btn-primary text-[17px] disabled:opacity-60">
           {sending ? c.sending : c.join}

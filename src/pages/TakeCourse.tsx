@@ -40,15 +40,15 @@ const TakeCourse = ({ slug }: { slug: keyof typeof COURSES }) => {
     <div className="min-h-screen flex flex-col">
       <PageMeta {...text} canonicalPath={`/${language}/take/${slug}`} />
       <Header />
-      <main className="flex-1 wrap pt-28 lg:pt-36 pb-16 lg:pb-24">
-        <div className="grid lg:grid-cols-[1fr_1.25fr] gap-x-[72px] gap-y-10 items-center">
-          <div className="rounded-4xl bg-olive p-6 w-full max-w-[480px]">
+      <main className="flex-1 wrap pt-28 lg:pt-32 pb-16 lg:pb-24">
+        <div className="intro intro-photo-first">
+          <h1 className="intro-title font-normal text-[clamp(26px,8vw,46px)] lg:text-[clamp(46px,4.6vw,68px)] leading-[1.06] tracking-[-0.025em] text-balance">
+            {item.title}
+          </h1>
+          <div className="intro-photo rounded-3xl lg:rounded-4xl bg-olive p-3 sm:p-6 w-full max-w-[480px]">
             <Cover slug={slug} label={shelf.covers[slug]} />
           </div>
-          <div className="flex flex-col items-start gap-5 max-w-[620px]">
-            <h1 className="font-normal text-[clamp(38px,4.6vw,68px)] leading-[1.06] tracking-[-0.025em] text-balance">
-              {item.title}
-            </h1>
+          <div className="intro-body flex flex-col items-start gap-5 max-w-[620px]">
             {params.get("waitlist") === "confirmed" ? (
               <div role="status">
                 <h2 className="font-medium text-[28px] leading-tight">{c.confirmedTitle}</h2>

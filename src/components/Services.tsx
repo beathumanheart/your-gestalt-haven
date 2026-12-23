@@ -38,7 +38,7 @@ const Services = () => {
               <li key={st.id}>
                 <Link
                   to={langPath(`/book/${st.slug ?? st.id}`)}
-                  className="group grid lg:grid-cols-[1fr_1.4fr_auto] gap-x-10 gap-y-1.5 items-center py-5 lg:py-6"
+                  className="group grid sm:grid-cols-[1fr_1.3fr] lg:grid-cols-[1fr_1.4fr_auto] gap-x-8 lg:gap-x-10 gap-y-1.5 items-center py-5 lg:py-6"
                 >
                   <span>
                     <h3 className="font-medium text-2xl leading-tight">{name}</h3>
@@ -49,7 +49,7 @@ const Services = () => {
                   <span className={`text-lg text-muted-foreground ${blurb ? "" : "line-clamp-2"}`}>
                     {blurb ?? description}
                   </span>
-                  <span className="link-action text-primary group-hover:decoration-2">{c.readMore}</span>
+                  <span className="link-action text-primary sm:max-lg:col-start-2 justify-self-start group-hover:decoration-2">{c.readMore}</span>
                 </Link>
               </li>
             );
@@ -60,7 +60,7 @@ const Services = () => {
       {scale && (
         <div
           data-testid="price-band"
-          className="mt-6 rounded-3xl bg-secondary px-5 lg:px-8 py-7 grid lg:grid-cols-[1fr_1.4fr] gap-x-10 gap-y-3 items-center"
+          className="mt-6 rounded-3xl bg-secondary px-5 lg:px-8 py-7 grid sm:grid-cols-[1fr_1.3fr] lg:grid-cols-[1fr_1.4fr] gap-x-8 lg:gap-x-10 gap-y-3 items-center"
         >
           <p className="font-display text-[clamp(25px,2.4vw,32px)] leading-tight">
             {c.bandTitle(formatAmount(scale.min, scale.currency), formatAmount(scale.max, scale.currency))}

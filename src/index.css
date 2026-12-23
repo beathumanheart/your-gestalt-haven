@@ -216,6 +216,36 @@
     border-radius: clamp(20px, 2.2vw, 32px);
   }
 
+  /* A title, a portrait and the words that follow.
+     The portrait stays beside the text at every width. On a phone it stands
+     next to the title and the rest runs underneath both; from 560px it stands
+     next to all of it. Add .intro-photo-first to put it on the left there. */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36%;
+    column-gap: 14px;
+    row-gap: 22px;
+  }
+  .intro-title { align-self: center; }
+  .intro-photo { grid-column: 2; grid-row: 1; align-self: center; }
+  .intro-body { grid-column: 1 / -1; }
+
+  @media (min-width: 560px) {
+    .intro {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      column-gap: clamp(24px, 5vw, 72px);
+      row-gap: 24px;
+    }
+    .intro-title { align-self: end; }
+    .intro-photo { grid-row: 1 / 3; }
+    .intro-body { grid-column: 1; }
+    .intro-photo-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+    /* The words here run longer than the picture, so both start at the top. */
+    .intro-photo-first .intro-photo { grid-column: 1; align-self: start; }
+    .intro-photo-first .intro-title,
+    .intro-photo-first .intro-body { grid-column: 2; }
+  }
+
   .band {
     padding-top: clamp(52px, 7vw, 96px);
     padding-bottom: clamp(52px, 7vw, 96px);

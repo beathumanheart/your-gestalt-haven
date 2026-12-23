@@ -15,38 +15,30 @@ const Hero = () => {
 
   return (
     <section id="hero" className="panel bg-secondary">
-      <div className="wrap py-9 lg:py-16 grid lg:grid-cols-[1.45fr_1fr] gap-x-16 gap-y-10 items-center">
-        <div className="flex flex-col items-start gap-6">
-          {/* The tagline sits inside the h1 because it is the part that says
-              what this page is about; the large line alone does not. */}
-          <h1>
-            <span className="block font-body font-medium text-base text-primary mb-4">
-              {c.tagline}
-            </span>{" "}
-            <span className="block font-display font-normal text-[clamp(42px,5.6vw,80px)] leading-[1.05] tracking-[-0.025em] text-balance">
-              {c.title}
-            </span>
-          </h1>
-          <p className="text-[19px] leading-relaxed text-foreground/85 max-w-[520px]">{c.subtitle}</p>
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={() => { trackBookNowClick("hero"); navigate(langPath("/#contact")); }}
-              className="btn-primary text-[17px]"
-            >
-              {ctaLabel(nav)}
-            </button>
-            <button onClick={() => navigate(langPath("/#shelf"))} className="btn-outline text-[17px]">
-              {c.learnMore}
-            </button>
-          </div>
-        </div>
+      <div className="wrap intro py-8 sm:py-10 lg:py-16">
+        {/* The tagline sits inside the h1 because it is the part that says
+            what this page is about; the large line alone does not. */}
+        <h1 className="intro-title">
+          <span className="block font-body font-medium text-[14px] sm:text-base leading-snug text-primary mb-2.5 sm:mb-4">
+            {c.tagline}
+          </span>{" "}
+          {/* Russian is set smaller up to 1024px: «Пространство,» is one long
+              word and has to fit beside the photo. */}
+          <span
+            className={`block font-display font-normal leading-[1.05] tracking-[-0.025em] lg:text-[clamp(54px,5.6vw,80px)] text-balance ${
+              language === "ru" ? "text-[clamp(21px,6.9vw,54px)]" : "text-[clamp(28px,8.6vw,56px)]"
+            }`}
+          >
+            {c.title}
+          </span>
+        </h1>
 
         {/* The LCP element on a desktop, so fetched at high priority and never
-            lazily. On a phone it is cropped a little higher, above the hands. */}
-        <picture className="block w-full max-w-[430px] mx-auto">
+            lazily. */}
+        <picture className="intro-photo block w-full max-w-[430px] justify-self-end">
           <source
             srcSet={`${portraitWebp} 560w, ${portraitWebpLarge} 1000w`}
-            sizes="(min-width: 1024px) 400px, 90vw"
+            sizes="(min-width: 1100px) 430px, 36vw"
             type="image/webp"
           />
           <img
@@ -61,9 +53,24 @@ const Hero = () => {
             // tsc and the browser disagreeing, see docs/writing-guards.md.
             {...{ fetchpriority: "high" }}
             decoding="async"
-            className="w-full aspect-[4/5] lg:aspect-[2/3] object-cover object-top rounded-[clamp(20px,2.2vw,32px)]"
+            className="w-full aspect-[2/3] object-cover rounded-[clamp(16px,2.2vw,32px)]"
           />
         </picture>
+
+        <div className="intro-body flex flex-col items-start gap-6">
+          <p className="text-lg lg:text-[19px] leading-relaxed text-foreground/85 max-w-[520px]">{c.subtitle}</p>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => { trackBookNowClick("hero"); navigate(langPath("/#contact")); }}
+              className="btn-primary text-[17px]"
+            >
+              {ctaLabel(nav)}
+            </button>
+            <button onClick={() => navigate(langPath("/#shelf"))} className="btn-outline text-[17px]">
+              {c.learnMore}
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -57,6 +57,9 @@ export interface GetInTouchContent {
   telegramLabel: string;
   /** What Telegram is good for, and where to go instead. Prose, around the link. */
   telegramNote: string;
+  /** The homepage band: the same channel as a button, with its caveat as a sentence. */
+  telegramAction: string;
+  telegramHint: string;
   telegramUrl: string;
   /** Email first in English, Telegram first in Russian. */
   channels: readonly [ContactChannel, ContactChannel];
@@ -66,16 +69,18 @@ export const getInTouchEN: GetInTouchContent = {
   heading: "How to begin",
   invitation:
     "Write to me. A few lines about what brings you is plenty. If you'd like to begin soon, " +
-    "suggest three times that would suit you — dates and your time zone — and I'll check them " +
+    "suggest three times that would suit you, with your time zone, and I'll check them " +
     "against my diary.",
   replyTime:
-    "I reply within two working days. Check your spam folder too — my mail provider is " +
+    "I reply within two working days. Check your spam folder too: my mail provider is " +
     "privacy-focused, which some of the big ones hold against it.",
   copyLabel: "Copy email address",
   copiedLabel: "Copied",
   copyFailedLabel: "Press ⌘C to copy",
   telegramLabel: "Telegram",
   telegramNote: " — good for a first hello; anything longer, let's continue by email.",
+  telegramAction: "Say hello on Telegram",
+  telegramHint: "Telegram is good for a first hello. Anything longer, let’s continue by email.",
   telegramUrl: SOCIAL_URLS.telegram,
   channels: ["email", "telegram"],
 };
@@ -83,9 +88,9 @@ export const getInTouchEN: GetInTouchContent = {
 export const getInTouchRU: GetInTouchContent = {
   heading: "Как начать",
   invitation:
-    "Просто напишите мне — нескольких строк о том, что вас привело, будет достаточно. " +
-    "Если хотите начать в ближайшее время, предложите три удобных для вас варианта — " +
-    "даты, время и ваш часовой пояс, — и я сверюсь со своим расписанием.",
+    "Просто напишите мне. Нескольких строк о том, что вас привело, будет достаточно. " +
+    "Если хотите начать в ближайшее время, предложите три удобных для вас варианта " +
+    "с датой, временем и вашим часовым поясом, и я сверюсь со своим расписанием.",
   replyTime:
     "Я отвечаю в течение двух рабочих дней. Загляните, пожалуйста, и в папку «Спам»: " +
     "мой почтовый сервис дорожит приватностью, и большие почтовые системы иногда ему " +
@@ -96,6 +101,10 @@ export const getInTouchRU: GetInTouchContent = {
   telegramLabel: "Telegram",
   telegramNote:
     " — удобно поздороваться и задать короткий вопрос. Всё, что длиннее, предлагаю " +
+    "продолжить по почте.",
+  telegramAction: "Написать в Telegram",
+  telegramHint:
+    "В Telegram удобно поздороваться и задать короткий вопрос. Всё, что длиннее, предлагаю " +
     "продолжить по почте.",
   telegramUrl: SOCIAL_URLS.telegram,
   channels: ["telegram", "email"],

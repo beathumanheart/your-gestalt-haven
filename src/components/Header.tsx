@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -14,10 +14,9 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Check if we're on the homepage
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -36,29 +35,24 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-background/95 backdrop-blur-md shadow-soft py-4"
-            : "bg-transparent py-6"
+            ? "bg-background/95 backdrop-blur-md shadow-soft py-2"
+            : "bg-background py-4"
         }`}
       >
-        {/* container-narrow (max-w-4xl) leaves 848px inside the padding at
-            every desktop width, and the RU row needs 879px once the logo gap
-            is fixed rather than collapsible — so the desktop bar gets one step
-            more room. Below md it is container-narrow exactly as before.
-
-            The full row (links, switcher, CTA) only appears from lg. Between
-            md and lg (768–1023px) the RU row did not fit: "Обо мне" wrapped
-            and the CTA was pushed off-screen. That range uses the menu
-            button instead; header-fit.spec.ts checks every width. */}
-        <nav className="mx-auto max-w-4xl lg:max-w-5xl grid grid-cols-[auto_1fr_auto] items-center px-6 gap-x-[clamp(1.5rem,4vw,3.5rem)] lg:gap-x-[max(32px,clamp(1.5rem,4vw,3.5rem))]">
+        {/* The full row (links, switcher, CTA) only appears from lg. Between md
+            and lg (768–1023px) the RU row does not fit, so that range uses the
+            menu button instead; header-fit.spec.ts checks every width. */}
+        <nav aria-label={c.navLabel} className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-6 min-h-[44px]">
           <button
             onClick={() => navigateToSection("hero")}
-            className="col-start-1 min-w-max flex items-center gap-2 font-display text-xl md:text-2xl font-medium text-foreground hover:text-primary transition-colors"
+            className="col-start-1 min-w-max min-h-[44px] flex items-center gap-2.5 font-display text-[22px] text-foreground hover:text-primary transition-colors"
           >
             <svg 
               viewBox="0 0 40 40" 
-              className="w-8 h-8 md:w-10 md:h-10"
+              className="w-8 h-8"
+              aria-hidden="true"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -77,15 +71,15 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
             <span className="hidden sm:inline">Human Heart</span>
           </button>
 
-          <div className="col-start-2 hidden lg:flex items-center gap-8">
+          <div className="col-start-2 justify-self-end hidden lg:flex items-center gap-7">
             {c.navItems.map((item) => (
-              <button
-                key={item.sectionId}
-                onClick={() => navigateToSection(item.sectionId)}
-                className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
+              <Link
+                key={item.path}
+                to={langPath(item.path)}
+                className="inline-flex items-center min-h-[44px] whitespace-nowrap text-[15.5px] text-foreground hover:text-accent transition-colors"
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
           </div>
 
@@ -93,13 +87,13 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
             {!hideSwitcher && <LanguageSwitcher />}
             <button
               onClick={() => { trackBookNowClick("header_desktop"); navigateToSection("contact"); }}
-              className="hidden lg:block btn-primary text-sm py-2.5 px-6"
+              className="hidden lg:inline-flex btn-primary text-[15px] !min-h-[44px] !py-2 !px-5 whitespace-nowrap"
             >
               {ctaLabel(c)}
             </button>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 text-foreground"
+              className="lg:hidden p-2.5 -mr-2.5 text-foreground"
               aria-label="Toggle menu"
             >
               <Menu className="w-6 h-6" />
@@ -120,13 +114,14 @@ const Header = ({ hideSwitcher = false }: { hideSwitcher?: boolean } = {}) => {
           </button>
           <div className="flex flex-col items-center justify-center gap-8">
             {c.navItems.map((item) => (
-              <button
-                key={item.sectionId}
-                onClick={() => navigateToSection(item.sectionId)}
-                className="font-display text-2xl text-foreground hover:text-primary transition-colors"
+              <Link
+                key={item.path}
+                to={langPath(item.path)}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center min-h-[44px] font-display text-2xl text-foreground hover:text-primary transition-colors"
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
             <button
               onClick={() => { trackBookNowClick("header_mobile"); navigateToSection("contact"); }}

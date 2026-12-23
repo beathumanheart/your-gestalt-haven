@@ -157,3 +157,15 @@ export const scaleBand = (rate: number, min: number, max: number): 0 | 1 | 2 => 
   if (rate <= min + 2 * third) return 1;
   return 2;
 };
+
+/**
+ * A whole amount with its symbol first, the same in both languages and on every
+ * machine: these figures are prerendered, and the browser's own locale would
+ * print "€60" in the served file and "60 €" a moment later.
+ */
+export const formatAmount = (value: number, currency: string): string =>
+  new Intl.NumberFormat("en", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  }).format(value);

@@ -23,8 +23,6 @@ vi.mock("@/hooks/useBookingAnalytics", () => ({
   trackBookNowClick: vi.fn(),
 }));
 
-vi.mock("@/assets/hero-therapy.jpg", () => ({ default: "hero.jpg" }));
-
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trackBookNowClick } from "@/hooks/useBookingAnalytics";
 
@@ -71,10 +69,10 @@ describe("Hero – CTA buttons", () => {
     expect(mockNavigate).toHaveBeenCalledWith("/en/#contact");
   });
 
-  it("clicking Learn More navigates to /#about", () => {
+  it("clicking the second button navigates to /#shelf", () => {
     render(<Hero />);
     fireEvent.click(screen.getByRole("button", { name: heroEN.learnMore }));
-    expect(mockNavigate).toHaveBeenCalledWith("/en/#about");
+    expect(mockNavigate).toHaveBeenCalledWith("/en/#shelf");
   });
 });
 

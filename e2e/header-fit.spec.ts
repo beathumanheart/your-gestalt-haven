@@ -19,7 +19,7 @@ for (const lang of ["en", "ru"] as const) {
       const header = page.locator("header nav").first();
       await expect(header).toBeVisible();
 
-      const buttons = header.locator("button:visible");
+      const buttons = header.locator("button:visible, a:visible");
       const count = await buttons.count();
       // Not a pass by absence: the logo, and either the CTA or the menu
       // button, are always there.
@@ -36,10 +36,23 @@ for (const lang of ["en", "ru"] as const) {
       }
 
       // Text links in the row must stay on one line.
-      const links = header.locator("div.col-start-2 button:visible");
+      const links = header.locator("div.col-start-2 a:visible");
+      expect(await links.count(), "the text links appear from 1024px").toBe(width >= 1024 ? 4 : 0);
       for (let i = 0; i < (await links.count()); i++) {
         const box = await links.nth(i).boundingBox();
-        expect(box!.height, `nav link ${i} wraps`).toBeLessThan(30);
+        // A 44px target around one line; two lines of it are 48px and up.
+        expect(box!.height, `nav link ${i} wraps`).toBeLessThanOrEqual(45);
+      }
+
+      // They do not wrap, so a row too long shows as a collision with the
+      // logo or the language switcher instead.
+      if (width >= 1024) {
+        const logo = (await header.locator("button:visible").first().boundingBox())!;
+        const row = (await header.locator("div.col-start-2").boundingBox())!;
+        const first = (await links.first().boundingBox())!;
+        const last = (await links.last().boundingBox())!;
+        expect(first.x, "the links run into the logo").toBeGreaterThan(logo.x + logo.width);
+        expect(last.x + last.width, "the links run into the switcher").toBeLessThanOrEqual(row.x + row.width + 1);
       }
     });
   }

@@ -1,78 +1,73 @@
-import { Heart, Users, Flame, Clock, Video } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { servicesEN, servicesRU } from "@/content/services";
-import SolidarityScale from "./SolidarityScale";
+import { useSessionTypes } from "@/hooks/useAvailability";
+import { formatAmount, publishedScale } from "@/lib/pricing";
 
-const TOPIC_ICONS = [Heart, Users, Flame, Clock];
-
+/**
+ * The sessions, each a door into its own page, and what they cost.
+ *
+ * The rows and the scale both come from `session_types`. ⚠️ **The price is not
+ * a booking feature and must never be gated by `BOOKING_ENABLED`**: with the
+ * calendar off, this line and the slider on the service pages are the only
+ * places the site states what a session costs. bookingFlag.test.tsx holds it
+ * to that.
+ *
+ * No scale published means no line: a reader sees nothing rather than a figure
+ * the markup would contradict.
+ */
 const Services = () => {
-  const { language } = useLanguage();
+  const { language, langPath } = useLanguage();
   const c = language === "ru" ? servicesRU : servicesEN;
+  const { sessionTypes } = useSessionTypes();
+  const scale = publishedScale(sessionTypes);
 
   return (
-    <section id="services" className="section-padding">
-      <div className="container-narrow">
-        {/* Heading */}
-        <div className="text-center mb-10">
-          <h2 className="font-display text-4xl md:text-5xl font-light text-foreground mb-4">
-            {c.title1} <span className="italic">{c.title2}</span>
-          </h2>
-          <p className="font-body text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            {c.subtitle}
-          </p>
-        </div>
+    <section id="services" className="wrap band scroll-mt-10">
+      <h2 className="heading-section">{c.title}</h2>
 
-        {/* What we might work on — 2×2 topic cards (→ 1 col < sm) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-          {c.topics.map((topic, i) => {
-            const Icon = TOPIC_ICONS[i] ?? Heart;
+      {sessionTypes.length > 0 && (
+        <ul className="mt-8 rounded-3xl bg-card px-5 lg:px-8 py-2 divide-y divide-border/60">
+          {sessionTypes.map((st) => {
+            const name = language === "ru" && st.name_ru ? st.name_ru : st.name;
+            const description =
+              language === "ru" && st.description_ru ? st.description_ru : st.description;
+            const blurb = st.slug ? c.blurbs[st.slug] : undefined;
+
             return (
-              <div key={topic.title} className="rounded-2xl bg-background border border-border p-6">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <Icon className="w-[17px] h-[17px] shrink-0 text-terracotta" />
-                  <h3 className="font-display text-xl text-foreground">{topic.title}</h3>
-                </div>
-                <p className="font-body text-sm text-muted-foreground leading-[1.75]">
-                  {topic.subtopics.join(" · ")}
-                </p>
-              </div>
+              <li key={st.id}>
+                <Link
+                  to={langPath(`/book/${st.slug ?? st.id}`)}
+                  className="group grid lg:grid-cols-[1fr_1.4fr_auto] gap-x-10 gap-y-1.5 items-center py-5 lg:py-6"
+                >
+                  <span>
+                    <h3 className="font-medium text-2xl leading-tight">{name}</h3>
+                    <span className="block text-muted-foreground mt-1">
+                      {st.duration_minutes} {c.minutes}
+                    </span>
+                  </span>
+                  <span className={`text-lg text-muted-foreground ${blurb ? "" : "line-clamp-2"}`}>
+                    {blurb ?? description}
+                  </span>
+                  <span className="link-action text-primary group-hover:decoration-2">{c.readMore}</span>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
+      )}
 
-        {/* Short-term / Long-term — one bordered row (→ stacked < sm) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 py-[22px] mb-6 border-y border-border">
-          {[c.shortTerm, c.longTerm].map((t) => (
-            <div key={t.term} className="flex items-baseline gap-3">
-              <h3 className="font-display text-[19px] text-foreground whitespace-nowrap">{t.term}</h3>
-              <p className="font-body text-[14.5px] text-muted-foreground leading-relaxed">{t.line}</p>
-            </div>
-          ))}
+      {scale && (
+        <div
+          data-testid="price-band"
+          className="mt-6 rounded-3xl bg-secondary px-5 lg:px-8 py-7 grid lg:grid-cols-[1fr_1.4fr] gap-x-10 gap-y-3 items-center"
+        >
+          <p className="font-display text-[clamp(25px,2.4vw,32px)] leading-tight">
+            {c.bandTitle(formatAmount(scale.min, scale.currency), formatAmount(scale.max, scale.currency))}
+          </p>
+          <p className="text-lg text-foreground/85">{c.bandNote}</p>
         </div>
-
-        {/* Practical-info pill (wraps gracefully) */}
-        <div className="mb-3.5 px-6 sm:px-[30px] py-[18px] rounded-full bg-secondary/50 border border-border flex items-center justify-center flex-wrap gap-x-7 gap-y-2.5 font-body text-sm">
-          <span className="flex items-center gap-2 text-foreground">
-            <Video className="w-4 h-4 text-primary" />
-            {c.pillOnline}
-          </span>
-          <span className="w-px h-4 bg-border" aria-hidden="true" />
-          <span className="flex items-center gap-2 text-foreground">
-            <Clock className="w-4 h-4 text-primary" />
-            {c.pillDuration}
-          </span>
-          <span className="w-px h-4 bg-border" aria-hidden="true" />
-          <span className="text-muted-foreground">{c.pillPayment}</span>
-        </div>
-        <p className="font-body text-[13.5px] text-muted-foreground text-center mb-14">
-          {c.paymentMethods}
-        </p>
-
-        {/* Solidarity pricing — the published scale. Lives in its own
-            component because the service pages show the same one; it renders
-            nothing when the database publishes no scale. */}
-        <SolidarityScale />
-      </div>
+      )}
     </section>
   );
 };

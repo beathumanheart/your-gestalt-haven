@@ -1,10 +1,11 @@
-import heroImage from "@/assets/hero-therapy.jpg";
+import portraitWebp from "@/assets/genia-home-560.webp";
+import portraitWebpLarge from "@/assets/genia-home-1000.webp";
+import portraitJpg from "@/assets/genia-home-560.jpg";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { heroEN, heroRU } from "@/content/hero";
 import { ctaLabel, navigationEN, navigationRU } from "@/content/navigation";
 import { trackBookNowClick } from "@/hooks/useBookingAnalytics";
-
 
 const Hero = () => {
   const { language, langPath } = useLanguage();
@@ -13,73 +14,56 @@ const Hero = () => {
   const nav = language === "ru" ? navigationRU : navigationEN;
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0">
-        {/* The LCP element: a full-viewport background behind the fold-level
-            copy. It is what the largest-contentful-paint measurement actually
-            lands on, so it is fetched at high priority and never lazily. */}
-        <img
-          src={heroImage}
-          alt={c.imageAlt}
-          width={1920}
-          height={1080}
-          // Lowercase, via spread: React 18.3 does not map the camelCase
-          // `fetchPriority` prop and warns in the console on every render,
-          // even though it still reaches the DOM. @types/react does type the
-          // camelCase form, so the spread is what satisfies both — a case of
-          // tsc and the browser disagreeing, see docs/writing-guards.md.
-          {...{ fetchpriority: "high" }}
-          decoding="async"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 container-narrow text-center px-6 pt-20">
-        {/* The tagline sits inside the h1 because it is the part that says what
-            this page is about; the large line alone does not. */}
-        <h1 className="mb-8">
-          <span className="block opacity-0 animate-fade-up font-body font-normal text-sm md:text-base uppercase tracking-[0.3em] text-primary mb-6">
-            {c.tagline}
-          </span>{" "}
-          <span className="block opacity-0 animate-fade-up delay-100 font-display text-4xl md:text-6xl lg:text-7xl font-light text-foreground leading-tight">
-            {c.title1} <br />
-            <span className="italic font-normal text-primary">{c.title2}</span>
-          </span>
-        </h1>
-        
-        <p className="opacity-0 animate-fade-up delay-200 font-body text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
-          {c.subtitle}
-        </p>
-        
-        <div className="opacity-0 animate-fade-up delay-300">
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 sm:justify-center items-stretch sm:items-center mx-auto max-w-xs sm:max-w-none">
-            <button
-              onClick={() => navigate(langPath("/#about"))}
-              className="order-2 sm:order-1 px-8 py-4 rounded-full font-medium border border-border text-foreground hover:bg-secondary transition-all duration-300"
-            >
-              {c.learnMore}
-            </button>
+    <section id="hero" className="panel bg-secondary">
+      <div className="wrap py-9 lg:py-16 grid lg:grid-cols-[1.45fr_1fr] gap-x-16 gap-y-10 items-center">
+        <div className="flex flex-col items-start gap-6">
+          {/* The tagline sits inside the h1 because it is the part that says
+              what this page is about; the large line alone does not. */}
+          <h1>
+            <span className="block font-body font-medium text-base text-primary mb-4">
+              {c.tagline}
+            </span>{" "}
+            <span className="block font-display font-normal text-[clamp(42px,5.6vw,80px)] leading-[1.05] tracking-[-0.025em] text-balance">
+              {c.title}
+            </span>
+          </h1>
+          <p className="text-[19px] leading-relaxed text-foreground/85 max-w-[520px]">{c.subtitle}</p>
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={() => { trackBookNowClick("hero"); navigate(langPath("/#contact")); }}
-              className="order-1 sm:order-2 btn-primary"
+              className="btn-primary text-[17px]"
             >
               {ctaLabel(nav)}
             </button>
+            <button onClick={() => navigate(langPath("/#shelf"))} className="btn-outline text-[17px]">
+              {c.learnMore}
+            </button>
           </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <div className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 opacity-0 animate-fade-in delay-500">
-        <div className="flex flex-col items-center gap-2 text-muted-foreground">
-          <div className="w-px h-12 bg-border animate-pulse-soft" />
-        </div>
+        {/* The LCP element on a desktop, so fetched at high priority and never
+            lazily. On a phone it is cropped a little higher, above the hands. */}
+        <picture className="block w-full max-w-[430px] mx-auto">
+          <source
+            srcSet={`${portraitWebp} 560w, ${portraitWebpLarge} 1000w`}
+            sizes="(min-width: 1024px) 400px, 90vw"
+            type="image/webp"
+          />
+          <img
+            src={portraitJpg}
+            alt={c.imageAlt}
+            width={560}
+            height={840}
+            // Lowercase, via spread: React 18.3 does not map the camelCase
+            // `fetchPriority` prop and warns in the console on every render,
+            // even though it still reaches the DOM. @types/react does type the
+            // camelCase form, so the spread is what satisfies both — a case of
+            // tsc and the browser disagreeing, see docs/writing-guards.md.
+            {...{ fetchpriority: "high" }}
+            decoding="async"
+            className="w-full aspect-[4/5] lg:aspect-[2/3] object-cover object-top rounded-[clamp(20px,2.2vw,32px)]"
+          />
+        </picture>
       </div>
     </section>
   );

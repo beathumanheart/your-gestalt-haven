@@ -1,97 +1,68 @@
-import { GraduationCap, Award, BookOpen, Shield, Sparkles } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { credentialsEN, credentialsRU } from "@/content/credentials";
+import { credentialsEN, credentialsRU, type CredentialItem } from "@/content/credentials";
 
+const Item = ({ item }: { item: CredentialItem }) => {
+  if (!item.link) return <>{item.text}</>;
+  const linkText = item.linkText ?? item.text;
+  const [before, after = ""] = item.text.split(linkText);
+  return (
+    <>
+      {before}
+      <a
+        href={item.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline underline-offset-4 hover:text-foreground"
+      >
+        {linkText}
+      </a>
+      {after}
+    </>
+  );
+};
+
+/**
+ * Training, ethics and working alongside other care, folded away.
+ *
+ * Native `<details>`, not the Radix accordion in components/ui: Radix unmounts
+ * a closed panel, so the text would be missing from the prerendered HTML and
+ * from the page a search engine reads. A closed `<details>` keeps its content
+ * in the document, and any reader can open it — which is also what makes the
+ * credentials in the structured data honest. credentials.test.tsx fails if the
+ * closed text stops being there.
+ */
 const Credentials = () => {
   const { language } = useLanguage();
   const c = language === "ru" ? credentialsRU : credentialsEN;
 
-  const credentialGroups = [
-    { icon: BookOpen, ...c.training },
-    { icon: GraduationCap, ...c.education },
-    { icon: Shield, ...c.ethics },
-    { icon: Sparkles, ...c.clinical },
+  const sections = [
+    { title: c.trainingTitle, items: [...c.training.items, ...c.education.items] },
+    { title: c.ethics.title, items: c.ethics.items },
+    { title: c.clinical.title, items: c.clinical.items },
   ];
 
   return (
-    <section id="credentials" className="section-padding bg-primary/5">
-      <div className="container-narrow">
-        {/* Quote first */}
-        <div className="text-center mb-16">
-          <div className="inline-block p-10 md:p-12 rounded-3xl bg-gradient-card border border-border">
-            <Award className="w-8 h-8 text-terracotta mx-auto mb-6" />
-            <blockquote className="font-display text-xl md:text-2xl text-foreground italic max-w-2xl leading-relaxed">
-              {c.quote}
-            </blockquote>
-          </div>
-        </div>
-
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <p className="font-body text-sm uppercase tracking-[0.2em] text-primary mb-4">
-            {c.label}
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-light text-foreground mb-6">
-            {c.title1} <span className="italic">{c.title2}</span>
-          </h2>
-          <p className="font-body text-foreground/80 max-w-2xl mx-auto leading-relaxed">
-            {c.intro}
-          </p>
-        </div>
-
-        {/* Credentials Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {credentialGroups.map((credential) => (
-            <div
-              key={credential.title}
-              className="text-center p-8 rounded-3xl bg-background shadow-soft hover:shadow-card transition-all duration-300"
-            >
-              <div className="w-16 h-16 rounded-full bg-sage-light mx-auto mb-6 flex items-center justify-center">
-                <credential.icon className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="font-display text-xl text-foreground mb-4">
-                {credential.title}
-              </h3>
-              <ul className="space-y-3">
-                {credential.items.map((item, index) => (
-                  <li
-                    key={index}
-                    className="font-body text-sm text-muted-foreground leading-relaxed"
-                  >
-                    {item.link ? (
-                      (() => {
-                        const linkText = item.linkText ?? item.text;
-                        const idx = item.text.indexOf(linkText);
-                        const anchor = (
-                          <a
-                            href={item.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-primary/50 underline-offset-4 hover:text-foreground transition-colors"
-                          >
-                            {linkText}
-                          </a>
-                        );
-                        if (idx === -1) return anchor;
-                        return (
-                          <>
-                            {item.text.slice(0, idx)}
-                            {anchor}
-                            {item.text.slice(idx + linkText.length)}
-                          </>
-                        );
-                      })()
-                    ) : (
-                      item.text
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className="self-start rounded-3xl bg-card px-6 lg:px-8 py-2 divide-y divide-border/60">
+      {sections.map((section) => (
+        <details key={section.title} className="group">
+          <summary className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-display text-[22px] leading-tight py-5">
+            {section.title}
+            <ChevronDown
+              aria-hidden="true"
+              className="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            />
+          </summary>
+          <ul className="pb-7 space-y-3 text-[17px] leading-relaxed text-muted-foreground">
+            {section.items.map((item) => (
+              <li key={item.text}>
+                <Item item={item} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
   );
 };
 

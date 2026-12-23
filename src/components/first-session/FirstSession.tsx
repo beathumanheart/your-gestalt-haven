@@ -22,8 +22,8 @@ import {
  *
  * Styles are a scoped <style> block rather than Tailwind classes, following
  * TakeIndex and AutomaticYes — the shelf pages carry their own typography and
- * read as documents rather than as app screens. Site type only: Cormorant
- * Garamond for headings, Lora for body. **No Fraunces link here** — that face
+ * read as documents rather than as app screens. Site type only: Literata
+ * for headings, Golos Text for body. **No Fraunces link here** — that face
  * is the shelf-card face and its load stays scoped to the pages that use it.
  */
 
@@ -34,16 +34,16 @@ import {
 const STYLES = `
 .fs-root { max-width: 980px; margin: 0 auto; padding: clamp(26px,4vw,60px) clamp(18px,4vw,40px) 80px; }
 .fs-col { max-width: 720px; }
-.fs-crumb { font-family: Lora,Georgia,serif; font-size: 14.5px; line-height: 1.6; margin: 0 0 22px; color: #5c554e; }
-.fs-crumb a { font-weight: 600; color: #437059; text-decoration: underline; text-underline-offset: 3px; }
-.fs-crumb span { color: #8A8075; }
-.fs-kicker { font-family: Lora,Georgia,serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #C2603A; margin: 0 0 10px; }
-.fs-title { font-family: 'Cormorant Garamond',Georgia,serif; font-weight: 300; font-size: clamp(28px,5vw,34px); line-height: 1.12; margin: 0; color: #464039; }
-.fs-h2 { font-family: 'Cormorant Garamond',Georgia,serif; font-weight: 400; font-size: clamp(20px,3.6vw,22px); line-height: 1.2; margin: 44px 0 0; color: #464039; }
-.fs-p { font-family: Lora,Georgia,serif; font-size: 17px; line-height: 1.7; margin: 14px 0 0; color: #5c554e; }
-.fs-col a { color: #437059; text-decoration: underline; text-underline-offset: 3px; }
-.fs-col a:hover { text-decoration-color: #437059; }
-.fs-col a:focus-visible, .fs-crumb a:focus-visible { outline: 2px solid #437059; outline-offset: 2px; border-radius: 2px; }
+.fs-crumb { font-family: 'Golos Text',system-ui,sans-serif; font-size: 14.5px; line-height: 1.6; margin: 0 0 22px; color: #4C5548; }
+.fs-crumb a { font-weight: 600; color: #2F5744; text-decoration: underline; text-underline-offset: 3px; }
+.fs-crumb span { color: #5F6959; }
+.fs-kicker { font-family: 'Golos Text',system-ui,sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #9A3F22; margin: 0 0 10px; }
+.fs-title { font-family: Literata,Georgia,serif; font-weight: 300; font-size: clamp(28px,5vw,34px); line-height: 1.12; margin: 0; color: #232A21; }
+.fs-h2 { font-family: Literata,Georgia,serif; font-weight: 400; font-size: clamp(20px,3.6vw,22px); line-height: 1.2; margin: 44px 0 0; color: #232A21; }
+.fs-p { font-family: 'Golos Text',system-ui,sans-serif; font-size: 17px; line-height: 1.7; margin: 14px 0 0; color: #4C5548; }
+.fs-col a { color: #2F5744; text-decoration: underline; text-underline-offset: 3px; }
+.fs-col a:hover { text-decoration-color: #2F5744; }
+.fs-col a:focus-visible, .fs-crumb a:focus-visible { outline: 2px solid #2F5744; outline-offset: 2px; border-radius: 2px; }
 `;
 
 const FirstSession = () => {

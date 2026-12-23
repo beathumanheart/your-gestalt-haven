@@ -33,10 +33,10 @@ const renderFooter = () =>
 // ── Section links ───────────────────────────────────────────────
 
 describe("Footer – section links", () => {
-  it("About link points to /#about", () => {
+  it("About link points to the About page", () => {
     renderFooter();
     const link = screen.getByRole("link", { name: navigationEN.footerAbout });
-    expect(link).toHaveAttribute("href", "/en/#about");
+    expect(link).toHaveAttribute("href", "/en/about");
   });
 
   it("Services link points to /#services", () => {
@@ -57,7 +57,7 @@ describe("Footer – section links", () => {
       langPath: (path: string) => `/ru${path}`,
     });
     renderFooter();
-    expect(screen.getByRole("link", { name: navigationRU.footerAbout })).toHaveAttribute("href", "/ru/#about");
+    expect(screen.getByRole("link", { name: navigationRU.footerAbout })).toHaveAttribute("href", "/ru/about");
     expect(screen.getByRole("link", { name: navigationRU.footerServices })).toHaveAttribute("href", "/ru/#services");
     expect(screen.getByRole("link", { name: navigationRU.footerContact })).toHaveAttribute("href", "/ru/#contact");
   });

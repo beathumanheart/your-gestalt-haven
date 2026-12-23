@@ -116,7 +116,7 @@ test.describe("Session direct links", () => {
     // The breadcrumb's first crumb is always present on the service page,
     // found or not-found — it replaced the old "Back to home" arrow when the
     // page became one of a set rather than a detour off the homepage.
-    const crumb = page.locator('nav a:has-text("Services")');
+    const crumb = page.locator('nav[aria-label="Breadcrumb"] a:has-text("Sessions")');
     await expect(crumb.first()).toBeAttached({ timeout: 10_000 });
   });
 
@@ -130,7 +130,7 @@ test.describe("Session direct links", () => {
   test("/ru route loads correctly with ?session= param", async ({ page }) => {
     // Redirects to /ru/book/00000000-... → BookSession renders in Russian
     await page.goto("/ru?session=00000000-0000-0000-0000-000000000000");
-    const crumb = page.locator('nav a:has-text("Услуги")');
+    const crumb = page.locator('nav[aria-label="Навигация"] a:has-text("Сессии")');
     await expect(crumb.first()).toBeAttached({ timeout: 10_000 });
   });
 });

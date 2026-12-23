@@ -34,7 +34,7 @@ export interface ServicePageContent {
 
 export const servicePageEN: ServicePageContent = {
   breadcrumbLabel: "Breadcrumb",
-  breadcrumbServices: "Services",
+  breadcrumbServices: "Sessions",
   minutes: "minutes",
   notFound: "Session not found.",
   termsLead: "The terms this work runs under are set out in the",
@@ -44,7 +44,7 @@ export const servicePageEN: ServicePageContent = {
 
 export const servicePageRU: ServicePageContent = {
   breadcrumbLabel: "Навигация",
-  breadcrumbServices: "Услуги",
+  breadcrumbServices: "Сессии",
   minutes: "минут",
   notFound: "Сессия не найдена.",
   termsLead: "Условия, на которых ведётся эта работа, изложены в",

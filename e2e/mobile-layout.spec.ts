@@ -24,6 +24,8 @@ const WIDTHS = [320, 375, 414];
 /** Every route that renders prose in a container, not only the new one. */
 const ROUTES = [
   "/en",
+  "/en/about",
+  "/ru/about",
   "/en/letter",
   "/en/letter?letter=confirmed",
   "/en/privacy",

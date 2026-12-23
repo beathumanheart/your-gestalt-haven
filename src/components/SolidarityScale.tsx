@@ -69,7 +69,7 @@ const SolidaritySlider = ({
  *
  * Lifted out of `Services.tsx` so the service pages can show the same scale
  * rather than a second rendering of the same numbers. The markup is carried
- * over unchanged — the homepage block must look exactly as it did, and
+ * over unchanged — the homepage used to draw it too, and
  * `bookingFlag.test.tsx` holds it to that.
  *
  * ⚠️ **This is not a booking feature and must never be gated by

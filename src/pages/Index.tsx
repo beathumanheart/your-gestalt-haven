@@ -5,7 +5,8 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
-import Credentials from "@/components/Credentials";
+import Shelf from "@/components/Shelf";
+import Topics from "@/components/Topics";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { trackHomepageView } from "@/hooks/useBookingAnalytics";
@@ -29,15 +30,17 @@ const Index = () => {
         if (el) el.scrollIntoView({ behavior: "smooth" });
       }, 100);
     }
-  }, [location.hash]);
+      // location.key, so choosing the same section twice scrolls there twice.
+  }, [location.hash, location.key]);
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background pt-[76px]">
       <PageMeta canonicalPath={`/${language}`} />
       <Header />
       <Hero />
+      <Topics />
+      <Shelf />
       <About />
-      <Credentials />
       <Services />
       <Contact />
       <Footer />

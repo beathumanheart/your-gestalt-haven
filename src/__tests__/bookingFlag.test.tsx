@@ -194,6 +194,7 @@ vi.mock("@/contexts/LanguageContext", () => ({
 // Static imports, so there is exactly one React and one module graph.
 import Contact from "@/components/Contact";
 import Services from "@/components/Services";
+import SolidarityScale from "@/components/SolidarityScale";
 import Header from "@/components/Header";
 import BookSession from "@/pages/BookSession";
 import { ctaLabel, navigationEN, navigationRU } from "@/content/navigation";
@@ -259,7 +260,7 @@ describe("with BOOKING_ENABLED off", () => {
   });
 
   it("lists the three session types as rows, each linking to its own page", () => {
-    renderAt(<Contact />);
+    renderAt(<Services />);
 
     for (const row of SESSION_ROWS) {
       expect(
@@ -279,7 +280,7 @@ describe("with BOOKING_ENABLED off", () => {
        Asserting the published figures rather than a container's presence: a
        test for "the scale is present" passes trivially when the scale is
        gated, because then it is not present and nothing is checked. */
-    renderAt(<Services />);
+    renderAt(<SolidarityScale />);
 
     const scale = screen.getByTestId("solidarity-scale");
     // €40 appears twice by design — the chosen rate starts at the floor, and
@@ -288,8 +289,17 @@ describe("with BOOKING_ENABLED off", () => {
     expect(within(scale).getAllByText(/€\s*100/).length).toBeGreaterThan(0);
   });
 
-  it("keeps the slider itself usable, not just its bounds printed", () => {
+  it("still states both ends of the scale on the homepage", () => {
+    // Made to fail the same way as the case above, by gating publishedScale().
     renderAt(<Services />);
+
+    const band = screen.getByTestId("price-band");
+    expect(band).toHaveTextContent(/€\s*40/);
+    expect(band).toHaveTextContent(/€\s*100/);
+  });
+
+  it("keeps the slider itself usable, not just its bounds printed", () => {
+    renderAt(<SolidarityScale />);
 
     const slider = screen.getByRole("slider");
     expect(slider).toHaveAttribute("min", "40");
@@ -416,7 +426,7 @@ describe("with BOOKING_ENABLED on", () => {
   });
 
   it("still renders the scale, so the flag changes nothing about pricing", () => {
-    renderAt(<Services />);
+    renderAt(<SolidarityScale />);
 
     const scale = screen.getByTestId("solidarity-scale");
     expect(within(scale).getAllByText(/€\s*40/).length).toBeGreaterThan(0);

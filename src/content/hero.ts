@@ -8,34 +8,29 @@
  */
 
 export interface HeroContent {
-  /** Describes the background photo to screen readers and image search. */
+  /** Describes the photo to screen readers and image search. */
   imageAlt: string;
   tagline: string;
-  title1: string;
-  title2: string;
+  title: string;
   subtitle: string;
-  cta: string;
+  /** The second button, which leads to the free material. */
   learnMore: string;
 }
 
 export const heroEN: HeroContent = {
-  imageAlt: "Warm, inviting therapy space with soft natural light",
+  imageAlt: "Genia, Gestalt counsellor, talking in a room with wooden beams",
   tagline: "Gestalt counselling online, in English and Russian",
-  title1: "A Space for You",
-  title2: "to Breathe",
+  title: "A Space for You to\u00a0Breathe",
   subtitle:
-    "I'm Genia, a counsellor working online in English and Russian, wherever you are. I work with people living through grief, crisis, emigration, relationship difficulties and questions of meaning.",
-  cta: "Begin Your Journey",
-  learnMore: "Learn More",
+    "I’m Genia, a Gestalt counsellor. I work online, wherever you are, with people living through grief, crisis, emigration, relationship difficulties and questions of meaning.",
+  learnMore: "See what you can take with you",
 };
 
 export const heroRU: HeroContent = {
-  imageAlt: "Тёплое, уютное пространство для терапии с мягким дневным светом",
+  imageAlt: "Евгения Осколкова, гештальт-терапевт, говорит в комнате с деревянными балками",
   tagline: "Гештальт-терапия онлайн, на русском и английском",
-  title1: "Пространство,",
-  title2: "где можно дышать",
+  title: "Пространство, где\u00a0можно дышать",
   subtitle:
-    "Меня зовут Евгения Осколкова, я гештальт-терапевт. Работаю онлайн на русском и английском, где бы вы ни были, с теми, кто переживает горе, кризис, эмиграцию, трудности в отношениях или ищет смысл.",
-  cta: "Записаться",
-  learnMore: "Подробнее",
+    "Меня зовут Евгения Осколкова, я гештальт-терапевт. Работаю онлайн, где бы вы ни были, с теми, кто переживает горе, кризис, эмиграцию, трудности в отношениях или ищет смысл.",
+  learnMore: "Посмотреть материалы",
 };

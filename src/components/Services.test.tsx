@@ -1,8 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
 /**
- * The slider draws the database's scale, or nothing.
+ * The slider on the service pages and the price line on the homepage both draw
+ * the database's scale, or nothing.
  *
  * Asserted through the rendered output rather than by reading the source, and
  * both directions are covered: a published scale must appear with the right
@@ -20,6 +22,7 @@ vi.mock("@/contexts/LanguageContext", () => ({
 }));
 
 import Services from "./Services";
+import SolidarityScale from "./SolidarityScale";
 import { servicesEN } from "@/content/services";
 
 const solidarity = (min: number, max: number, currency = "EUR") => ({
@@ -33,7 +36,7 @@ const solidarity = (min: number, max: number, currency = "EUR") => ({
 describe("the solidarity slider", () => {
   it("does not render while the rows publish no scale", () => {
     mockRows.current = [{ show_price: false, pricing_type: "fixed", price: null, currency: "EUR" }];
-    render(<Services />);
+    render(<SolidarityScale />);
 
     expect(screen.queryByRole("slider")).toBeNull();
     // and the block's heading goes with it, rather than leaving an empty card
@@ -42,7 +45,7 @@ describe("the solidarity slider", () => {
 
   it("draws the bounds the rows publish", () => {
     mockRows.current = [solidarity(40, 100)];
-    render(<Services />);
+    render(<SolidarityScale />);
 
     const slider = screen.getByRole("slider");
     expect(slider).toHaveAttribute("min", "40");
@@ -52,7 +55,7 @@ describe("the solidarity slider", () => {
 
   it("starts at the bottom of the scale, not the middle", () => {
     mockRows.current = [solidarity(40, 100)];
-    render(<Services />);
+    render(<SolidarityScale />);
 
     expect(screen.getByRole("slider")).toHaveValue("40");
     // The first figure a reader sees is the one that asks least of them.
@@ -61,7 +64,7 @@ describe("the solidarity slider", () => {
 
   it("follows the rows if the scale changes, with no code edit", () => {
     mockRows.current = [solidarity(30, 120)];
-    render(<Services />);
+    render(<SolidarityScale />);
 
     const slider = screen.getByRole("slider");
     expect(slider).toHaveAttribute("min", "30");
@@ -71,9 +74,62 @@ describe("the solidarity slider", () => {
 
   it("shows the currency the rows state, not a hardcoded symbol", () => {
     mockRows.current = [solidarity(40, 100, "USD")];
-    render(<Services />);
+    render(<SolidarityScale />);
 
     expect(screen.queryByText("€40")).toBeNull();
     expect(screen.getAllByText(/\$40/).length).toBeGreaterThan(0);
+  });
+});
+
+const row = (over: Record<string, unknown> = {}) => ({
+  id: "row-1",
+  slug: "individual-therapy",
+  name: "Individual therapy",
+  description: "From the database.",
+  duration_minutes: 50,
+  ...solidarity(40, 100),
+  ...over,
+});
+
+const renderServices = () =>
+  render(
+    <MemoryRouter>
+      <Services />
+    </MemoryRouter>,
+  );
+
+describe("the homepage sessions", () => {
+  it("states both ends of the scale the rows publish", () => {
+    mockRows.current = [row(solidarity(30, 120))];
+    renderServices();
+
+    const band = screen.getByTestId("price-band");
+    expect(within(band).getByText(/€30.*€120/)).toBeInTheDocument();
+    expect(band).toHaveTextContent(servicesEN.bandNote);
+  });
+
+  it("uses the currency the rows state", () => {
+    mockRows.current = [row(solidarity(40, 100, "USD"))];
+    renderServices();
+
+    expect(screen.getByTestId("price-band")).toHaveTextContent(/\$40.*\$100/);
+  });
+
+  it("states no price while the rows publish none, and still lists the session", () => {
+    mockRows.current = [row({ show_price: false })];
+    renderServices();
+
+    expect(screen.queryByTestId("price-band")).toBeNull();
+    expect(screen.getByRole("link", { name: /Individual therapy/ })).toHaveAttribute(
+      "href",
+      "/en/book/individual-therapy",
+    );
+  });
+
+  it("falls back to the row's own description for a session with no blurb", () => {
+    mockRows.current = [row({ slug: "something-new" })];
+    renderServices();
+
+    expect(screen.getByText("From the database.")).toBeInTheDocument();
   });
 });

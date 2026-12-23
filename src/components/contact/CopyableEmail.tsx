@@ -47,11 +47,13 @@ const CopyableEmail = ({
   copyLabel,
   copiedLabel,
   copyFailedLabel,
+  linkClassName = "font-body text-[17px] text-foreground underline underline-offset-[5px] decoration-border hover:decoration-primary transition-colors break-all",
 }: {
   address: string;
   copyLabel: string;
   copiedLabel: string;
   copyFailedLabel: string;
+  linkClassName?: string;
 }) => {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>();
@@ -76,7 +78,7 @@ const CopyableEmail = ({
       {/* Selectable, and a mailto: for the people for whom that works. */}
       <a
         href={`mailto:${address}`}
-        className="font-body text-[17px] text-foreground underline underline-offset-[5px] decoration-border hover:decoration-primary transition-colors break-all"
+        className={linkClassName}
       >
         {address}
       </a>
@@ -85,7 +87,7 @@ const CopyableEmail = ({
         type="button"
         onClick={copy}
         aria-label={copyLabel}
-        className="inline-flex items-center justify-center shrink-0 w-11 h-11 -m-2.5 text-primary hover:text-primary/70 transition-colors"
+        className="inline-flex items-center justify-center shrink-0 w-11 h-11 -my-2.5 -mr-2.5 text-primary hover:text-primary/70 transition-colors"
       >
         {state === "copied" ? (
           <Check className="w-[18px] h-[18px]" aria-hidden="true" />

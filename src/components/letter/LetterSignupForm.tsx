@@ -28,30 +28,30 @@ import type { SignupSource } from "@/config/signup";
 const STYLES = `
 .ls-form { display: grid; gap: 10px; }
 .ls-label {
-  font: 600 12px/1.3 Lora, Georgia, serif; letter-spacing: .06em;
-  text-transform: uppercase; color: #8A8075;
+  font: 600 12px/1.3 'Golos Text',system-ui,sans-serif; letter-spacing: .06em;
+  text-transform: uppercase; color: #5F6959;
 }
 .ls-input {
   width: 100%; box-sizing: border-box;
-  padding: 12px 14px; border: 1px solid #DED6CB; border-radius: 12px;
-  background: #fff; color: #464039; font: 16px/1.4 Lora, Georgia, serif;
+  padding: 12px 14px; border: 1px solid #C6CEBF; border-radius: 12px;
+  background: #fff; color: #232A21; font: 16px/1.4 'Golos Text',system-ui,sans-serif;
 }
-.ls-input:focus-visible { outline: 2px solid #437059; outline-offset: 1px; border-color: #437059; }
+.ls-input:focus-visible { outline: 2px solid #2F5744; outline-offset: 1px; border-color: #2F5744; }
 .ls-input:disabled { opacity: .6; }
 .ls-button {
   padding: 12px 18px; border: 0; border-radius: 999px; cursor: pointer;
-  background: #437059; color: #FAF8F5;
-  font: 600 15px/1.2 Lora, Georgia, serif;
+  background: #2F5744; color: #F5F6F1;
+  font: 600 15px/1.2 'Golos Text',system-ui,sans-serif;
 }
-.ls-button:hover:not(:disabled) { background: #375c49; }
+.ls-button:hover:not(:disabled) { background: #232A21; }
 .ls-button:disabled { opacity: .6; cursor: default; }
 /* Off-screen rather than display:none — a hidden input is not submitted by
    some browsers, and the point is that a bot fills it in. */
 .ls-pot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.ls-fine { font: 13px/1.5 Lora, Georgia, serif; color: #8A8075; margin: 2px 0 0; }
-.ls-fine a { color: #437059; }
-.ls-error { font: 14px/1.5 Lora, Georgia, serif; color: #A2432A; margin: 0; }
-.ls-done { font: 16px/1.6 Lora, Georgia, serif; color: #437059; margin: 0; }
+.ls-fine { font: 13px/1.5 'Golos Text',system-ui,sans-serif; color: #5F6959; margin: 2px 0 0; }
+.ls-fine a { color: #2F5744; }
+.ls-error { font: 14px/1.5 'Golos Text',system-ui,sans-serif; color: #A2432A; margin: 0; }
+.ls-done { font: 16px/1.6 'Golos Text',system-ui,sans-serif; color: #2F5744; margin: 0; }
 `;
 
 interface Props {

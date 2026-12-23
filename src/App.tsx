@@ -38,6 +38,8 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Letter = lazy(() => import("./pages/Letter"));
 const FeelingsLegacyRedirect = lazy(() => import("./pages/FeelingsLegacyRedirect"));
 
+const About = lazy(() => import("./pages/About"));
+
 // Booking. Reached by a deliberate click; a visitor who never books never
 // needs the widget or the availability queries behind it.
 const BookSession = lazy(() => import("./pages/BookSession"));
@@ -136,6 +138,14 @@ const App = () => (
                   <SessionParamRedirect>
                     <Index />
                   </SessionParamRedirect>
+                </LangLayout>
+              }
+            />
+            <Route
+              path="/:lang/about"
+              element={
+                <LangLayout>
+                  <About />
                 </LangLayout>
               }
             />
@@ -257,6 +267,9 @@ const App = () => (
             {/* Root-level letter defaults to English — the only language it
                 is written in. */}
             <Route path="/letter" element={<Navigate to="/en/letter" replace />} />
+
+            {/* Root-level about defaults to English */}
+            <Route path="/about" element={<Navigate to="/en/about" replace />} />
 
             {/* Root-level take defaults to English */}
             <Route path="/take" element={<Navigate to="/en/take" replace />} />

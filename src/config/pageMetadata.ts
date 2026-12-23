@@ -79,6 +79,15 @@ export const HOME_TEXT: RouteText = {
     "Онлайн-консультации с Евгенией Осколковой на русском и английском: горе, травма, эмиграция, отношения, поиск смысла. 50 минут, €60–100.",
 };
 
+export const ABOUT_TEXT: RouteText = {
+  titleEn: "About Genia, Gestalt Counsellor Online | Human Heart",
+  titleRu: "Евгения Осколкова, гештальт-терапевт онлайн | Human Heart",
+  descriptionEn:
+    "Genia is a Gestalt counsellor working online in English and Russian: how she works, her years in hospice care, training, ethics and supervision.",
+  descriptionRu:
+    "Евгения Осколкова, гештальт-терапевт: как проходит разговор, работа в детском хосписе, образование, этика и супервизия. Онлайн на русском и английском.",
+};
+
 export const TAKE_TEXT: RouteText = {
   titleEn: "Take with you — free material | Human Heart",
   titleRu: "Материалы — бесплатно | Human Heart",
@@ -164,6 +173,7 @@ export const PRIVACY_TEXT: RouteText = {
  */
 export const STATIC_ROUTES: readonly StaticRoute[] = [
   { path: "", priority: "1.0", changefreq: "monthly", ...HOME_TEXT },
+  { path: "/about", priority: "0.8", changefreq: "monthly", ...ABOUT_TEXT },
   { path: "/take", priority: "0.7", changefreq: "monthly", ...TAKE_TEXT },
   { path: "/take/feelings-map", priority: "0.7", changefreq: "monthly", ...FEELINGS_MAP_TEXT },
   { path: "/privacy", priority: "0.3", changefreq: "yearly", langs: ["en"], ...PRIVACY_TEXT },

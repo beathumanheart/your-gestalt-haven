@@ -12,8 +12,8 @@ import { BOOKING_ENABLED } from "@/config/booking";
 
 export interface NavItem {
   label: string;
-  /** Section id for scroll-to anchors (e.g. "about", "services"). */
-  sectionId: string;
+  /** Path after the language prefix: a homepage section ("/#services") or a page ("/about"). */
+  path: string;
 }
 
 export interface SocialLinks {
@@ -31,6 +31,8 @@ export interface NavigationContent {
    */
   bookSession: string;
   getInTouch: string;
+  /** Accessible name of the header navigation. */
+  navLabel: string;
   navItems: NavItem[];
 
   footerAbout: string;
@@ -53,15 +55,16 @@ const SOCIAL_LINKS: SocialLinks = {
 export const navigationEN: NavigationContent = {
   bookSession: "Book a Session",
   getInTouch: "Get in touch",
+  navLabel: "Main",
   navItems: [
-    { label: "About", sectionId: "about" },
-    { label: "Services", sectionId: "services" },
-    { label: "Credentials", sectionId: "credentials" },
-    { label: "Contact", sectionId: "contact" },
+    { label: "What brings you", path: "/#topics" },
+    { label: "Take with you", path: "/#shelf" },
+    { label: "Sessions", path: "/#services" },
+    { label: "About Genia", path: "/about" },
   ],
 
-  footerAbout: "About",
-  footerServices: "Services",
+  footerAbout: "About Genia",
+  footerServices: "Sessions",
   footerContact: "Contact",
   footerOfferAgreement: "Offer Agreement",
   footerTakeWithYou: "Take with you",
@@ -73,15 +76,16 @@ export const navigationEN: NavigationContent = {
 export const navigationRU: NavigationContent = {
   bookSession: "Записаться",
   getInTouch: "Написать мне",
+  navLabel: "Разделы",
   navItems: [
-    { label: "Обо мне", sectionId: "about" },
-    { label: "Услуги", sectionId: "services" },
-    { label: "Квалификация", sectionId: "credentials" },
-    { label: "Контакты", sectionId: "contact" },
+    { label: "С чем приходят", path: "/#topics" },
+    { label: "Материалы", path: "/#shelf" },
+    { label: "Сессии", path: "/#services" },
+    { label: "Обо мне", path: "/about" },
   ],
 
   footerAbout: "Обо мне",
-  footerServices: "Услуги",
+  footerServices: "Сессии",
   footerContact: "Контакты",
   footerOfferAgreement: "Договор оферты",
   footerTakeWithYou: "Материалы",

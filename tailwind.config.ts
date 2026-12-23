@@ -61,6 +61,17 @@ export default {
           DEFAULT: "hsl(var(--terracotta))",
           light: "hsl(var(--terracotta-light))",
         },
+        olive: {
+          DEFAULT: "hsl(var(--olive))",
+          line: "hsl(var(--olive-line))",
+        },
+        "on-olive": {
+          DEFAULT: "hsl(var(--on-olive))",
+          soft: "hsl(var(--on-olive-soft))",
+        },
+        rose: "hsl(var(--rose))",
+        "on-rose": "hsl(var(--on-rose))",
+        "rust-deep": "hsl(var(--rust-deep))",
         "warm-gray": {
           DEFAULT: "hsl(var(--warm-gray))",
           light: "hsl(var(--warm-gray-light))",
@@ -77,16 +88,16 @@ export default {
         },
       },
       fontFamily: {
-        display: ["Cormorant Garamond", "serif"],
-        body: ["Lora", "serif"],
+        display: ["Literata", "Georgia", "serif"],
+        body: ["Golos Text", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
         "2xl": "1rem",
-        "3xl": "1.5rem",
-        "4xl": "2rem",
+        "3xl": "1rem",
+        "4xl": "1.5rem",
       },
       keyframes: {
         "accordion-down": {

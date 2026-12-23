@@ -27,7 +27,7 @@ const STYLES = `
   animation: lm-fade 150ms ease-out;
 }
 .lm-card {
-  background: #FAF8F5; border-radius: 20px; padding: 28px;
+  background: #F5F6F1; border-radius: 20px; padding: 28px;
   width: 100%; max-width: 420px; position: relative;
   box-shadow: 0 24px 60px -24px rgba(33,24,17,.5);
   animation: lm-rise 200ms ease-out;
@@ -36,16 +36,16 @@ const STYLES = `
 .lm-close {
   position: absolute; top: 6px; right: 6px;
   width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-  background: none; border: 0; cursor: pointer; color: #8A8075; border-radius: 999px;
+  background: none; border: 0; cursor: pointer; color: #5F6959; border-radius: 999px;
 }
-.lm-close:hover { color: #464039; }
+.lm-close:hover { color: #232A21; }
 .lm-kicker {
-  font: 600 12px/1.3 Lora, Georgia, serif; letter-spacing: .08em;
-  text-transform: uppercase; color: #C2603A; margin: 0 0 6px;
+  font: 600 12px/1.3 'Golos Text',system-ui,sans-serif; letter-spacing: .08em;
+  text-transform: uppercase; color: #9A3F22; margin: 0 0 6px;
 }
-.lm-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.2; color: #464039; margin: 0 0 10px; font-weight: 400; }
-.lm-lead { font: 16px/1.6 Lora, Georgia, serif; color: #5c554e; margin: 0 0 18px; }
-.lm-more { display: inline-block; margin-top: 14px; font-size: 14px; color: #437059; font-weight: 600; text-decoration: none; }
+.lm-title { font-family: Literata, Georgia, serif; font-size: 24px; line-height: 1.2; color: #232A21; margin: 0 0 10px; font-weight: 400; }
+.lm-lead { font: 16px/1.6 'Golos Text',system-ui,sans-serif; color: #4C5548; margin: 0 0 18px; }
+.lm-more { display: inline-block; margin-top: 14px; font-size: 14px; color: #2F5744; font-weight: 600; text-decoration: none; }
 .lm-more:hover { text-decoration: underline; }
 
 @keyframes lm-fade { from { opacity: 0 } to { opacity: 1 } }

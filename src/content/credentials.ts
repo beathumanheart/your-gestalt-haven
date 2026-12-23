@@ -1,8 +1,8 @@
 /**
  * ============================================================
- * CREDENTIALS SECTION CONTENT
+ * TRAINING, ETHICS AND WORKING ALONGSIDE OTHER CARE
  * ============================================================
- * Edit this file to update all text on the Credentials section.
+ * Shown on the About page (/about), each group folded in a <details>.
  * Both EN and RU translations are side by side for easy editing.
  * ============================================================
  */
@@ -21,27 +21,16 @@ export interface CredentialGroup {
 }
 
 export interface CredentialsContent {
-  label: string;
-  title1: string;
-  title2: string;
-  /** Experience, approach and where she is based. */
-  intro: string;
-
+  /** Shown together, under trainingTitle. */
+  trainingTitle: string;
   training: CredentialGroup;
   education: CredentialGroup;
   ethics: CredentialGroup;
   clinical: CredentialGroup;
-
-  quote: string;
 }
 
 export const credentialsEN: CredentialsContent = {
-  label: "About Me",
-  title1: "Training &",
-  title2: "Background",
-  intro:
-    "I have been in practice since 2019, and spent over five years as a social worker in children's hospice and palliative care. That work deepened my understanding of grief, loss and family life. My approach is existential and humanistic, grounded in Gestalt. I live between Belgium and Portugal and work with people across countries and time zones.",
-
+  trainingTitle: "Training and education",
   training: {
     title: "Training",
     items: [
@@ -65,36 +54,28 @@ export const credentialsEN: CredentialsContent = {
   },
 
   ethics: {
-    title: "Ethics & Practice",
+    title: "Ethics and supervision",
     items: [
       {
         text: "I work to the ethical standards published by the European Association for Gestalt Therapy (EAGT)",
       },
       { text: "Weekly supervision" },
       { text: "500+ hours of personal therapy (client-centred, Gestalt and psychoanalytic), plus group work" },
-      { text: "I welcome everyone — all backgrounds, identities, and ways of being" },
+      { text: "I welcome people of all backgrounds, identities and ways of being" },
     ],
   },
 
   clinical: {
-    title: "Working Alongside",
+    title: "Working alongside other care",
     items: [
-      { text: "If you are already working with a psychiatrist or doctor, I can work alongside that care — with your consent." },
+      { text: "If you are already working with a psychiatrist or doctor, I can work alongside that care, with your consent." },
       { text: "I don't diagnose, prescribe or provide emergency help. When another specialist would serve you better, I will say so and refer you." },
     ],
   },
-
-  quote:
-    '"I walk beside you, not ahead. Together, we explore what it means to be fully alive in this moment."',
 };
 
 export const credentialsRU: CredentialsContent = {
-  label: "Обо мне",
-  title1: "Образование и",
-  title2: "опыт",
-  intro:
-    "Практикую с 2019 года; больше пяти лет была социальным работником в детском хосписе и паллиативной помощи. Эта работа углубила моё понимание горя, утраты и семейной жизни. Мой подход экзистенциальный и гуманистический, с опорой на гештальт. Живу между Бельгией и Португалией и работаю с людьми из разных стран и часовых поясов.",
-
+  trainingTitle: "Образование",
   training: {
     title: "Профессиональное обучение",
     items: [
@@ -104,7 +85,7 @@ export const credentialsRU: CredentialsContent = {
         linkText: "Международный институт гештальта",
       },
       { text: "Работа с кризисом и травмой в гештальт-подходе, тот же институт (200 часов)" },
-      { text: "Экзистенциальная терапия, полная двухуровневая программа, Вильнюс — Бирштонас, Литва (3350 часов, окончена в 2023 году)" },
+      { text: "Экзистенциальная терапия, полная двухуровневая программа, Вильнюс и Бирштонас, Литва (3350 часов, окончена в 2023 году)" },
     ],
   },
 
@@ -118,25 +99,22 @@ export const credentialsRU: CredentialsContent = {
   },
 
   ethics: {
-    title: "Этика и практика",
+    title: "Этика и супервизия",
     items: [
       {
         text: "Работаю в соответствии с этическими стандартами, опубликованными Европейской ассоциацией гештальт-терапии (EAGT)",
       },
       { text: "Еженедельная супервизия" },
       { text: "Более 500 часов личной терапии (клиент-центрированная терапия, гештальт, психоанализ), а также групповая работа" },
-      { text: "Принимаю всех — любого происхождения, идентичности и способа быть" },
+      { text: "Принимаю людей любого происхождения, идентичности и способа быть" },
     ],
   },
 
   clinical: {
-    title: "Совместная работа",
+    title: "Если вы уже наблюдаетесь у врача",
     items: [
-      { text: "Если вы уже наблюдаетесь у психиатра или врача, я могу работать параллельно с этим лечением — с вашего согласия." },
+      { text: "Если вы уже наблюдаетесь у психиатра или врача, я могу работать параллельно с этим лечением, с вашего согласия." },
       { text: "Я не ставлю диагнозы, не назначаю лекарства и не оказываю экстренную помощь. Если вам больше подойдёт другой специалист, я скажу об этом и направлю к нему." },
     ],
   },
-
-  quote:
-    "«Я иду рядом, не впереди. Вместе мы исследуем, что значит быть по-настоящему живым — прямо сейчас.»",
 };

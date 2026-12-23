@@ -30,26 +30,26 @@ const TakeItemSoon = () => {
       <Header />
       <main className="min-h-screen bg-background pt-24 md:pt-28">
         <div style={{ maxWidth: 980, margin: "0 auto", padding: "clamp(26px,4vw,60px) clamp(18px,4vw,40px) 80px" }}>
-          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".13em", textTransform: "uppercase", color: "#C2603A" }}>
+          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".13em", textTransform: "uppercase", color: "#9A3F22" }}>
             {item.kind} · {t.statuses[item.status]}
           </div>
           <h1
             style={{
-              fontFamily: "'Cormorant Garamond',Georgia,serif",
+              fontFamily: "Literata,Georgia,serif",
               fontWeight: 300,
               fontSize: "clamp(28px,5.5vw,46px)",
               lineHeight: 1.08,
               margin: "12px 0 0",
-              color: "#464039",
+              color: "#232A21",
             }}
           >
             {item.title}
           </h1>
-          <p style={{ margin: "18px 0 0", maxWidth: "60ch", fontSize: 16, lineHeight: 1.75, color: "#5c554e" }}>
+          <p style={{ margin: "18px 0 0", maxWidth: "60ch", fontSize: 16, lineHeight: 1.75, color: "#4C5548" }}>
             {t.soonBody}
           </p>
           <p style={{ margin: "22px 0 0" }}>
-            <Link to={langPath("/take")} style={{ fontSize: 14.5, fontWeight: 600, color: "#437059" }}>
+            <Link to={langPath("/take")} style={{ fontSize: 14.5, fontWeight: 600, color: "#2F5744" }}>
               {t.back}
             </Link>
           </p>

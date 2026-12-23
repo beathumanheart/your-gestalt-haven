@@ -26,51 +26,51 @@ const Footer = () => {
    */
   const ICON_CONTROL = "group flex items-center justify-center w-11 h-11";
   const ICON_CIRCLE =
-    "flex items-center justify-center w-[38px] h-[38px] rounded-full border border-border " +
-    "text-muted-foreground group-hover:text-terracotta group-hover:border-terracotta/45 " +
-    "group-hover:bg-terracotta/10 group-hover:-translate-y-0.5 transition-all duration-200";
+    "flex items-center justify-center w-[38px] h-[38px] rounded-full border border-olive-line " +
+    "text-on-olive-soft group-hover:text-rose group-hover:border-rose/60 " +
+    "transition-colors duration-200";
 
   return (
-    <footer className="py-12 px-6 bg-cream-dark border-t border-border">
-      <div className="container-narrow">
+    <footer className="panel bg-olive text-on-olive my-[clamp(8px,1.6vw,24px)]">
+      <div className="wrap py-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <Link to={langPath("/")} className="font-display text-2xl text-foreground hover:text-primary transition-colors mb-2 block">
+            <Link to={langPath("/")} className="font-display text-2xl text-on-olive hover:text-rose transition-colors mb-1 block">
               Human Heart
             </Link>
-            <p className="font-body text-sm text-muted-foreground">
+            <p className="font-body text-[15px] text-on-olive-soft">
               {language === "ru" ? "Терапия с Женей" : "Therapy with Genia"}
             </p>
           </div>
           
-          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-0">
             <Link
-              to={langPath("/#about")}
-              className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
+              to={langPath("/about")}
+              className="font-body text-[15px] text-on-olive-soft hover:text-on-olive transition-colors inline-flex items-center min-h-[44px]"
             >
               {c.footerAbout}
             </Link>
             <Link
               to={langPath("/#services")}
-              className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="font-body text-[15px] text-on-olive-soft hover:text-on-olive transition-colors inline-flex items-center min-h-[44px]"
             >
               {c.footerServices}
             </Link>
             <Link
               to={langPath("/#contact")}
-              className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="font-body text-[15px] text-on-olive-soft hover:text-on-olive transition-colors inline-flex items-center min-h-[44px]"
             >
               {c.footerContact}
             </Link>
             <Link
               to={langPath("/offer-agreement")}
-              className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="font-body text-[15px] text-on-olive-soft hover:text-on-olive transition-colors inline-flex items-center min-h-[44px]"
             >
               {c.footerOfferAgreement}
             </Link>
             <Link
               to={langPath("/take")}
-              className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="font-body text-[15px] text-on-olive-soft hover:text-on-olive transition-colors inline-flex items-center min-h-[44px]"
             >
               {c.footerTakeWithYou}
             </Link>
@@ -79,18 +79,18 @@ const Footer = () => {
           <div className="text-center md:text-right">
             <a 
               href={`mailto:${c.footerEmail}`} 
-              className="font-body text-sm text-primary hover:text-foreground transition-colors"
+              className="font-body text-[15px] text-on-olive underline underline-offset-4 hover:text-rose transition-colors"
             >
               {c.footerEmail}
             </a>
-            <p className="font-body text-xs text-muted-foreground mt-2">
+            <p className="font-body text-sm text-on-olive-soft mt-2">
               © {new Date().getFullYear()} Human Heart. {c.footerRights}
             </p>
           </div>
         </div>
 
         {/* Social links */}
-        <div className="mt-7 pt-6 border-t border-border flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           {socials.map((s) => (
             <a
               key={s.name}

@@ -232,12 +232,12 @@ test.describe("the homepage invitation", () => {
     }
   });
 
-  test("keeps the homepage scale exactly where it was", async ({ request }) => {
+  test("states both ends of the scale in the served homepage", async ({ request }) => {
     const text = visibleText(await (await request.get("/en")).text());
 
-    // The scale lives in the services section and is unchanged by this work.
-    expect(text).toContain("Solidarity Pricing");
-    expect(text).toMatch(/[€$]\s?\d/);
+    // One line under the sessions, both ends of the scale; the slider itself
+    // is on the service pages.
+    expect(text).toMatch(/[€$]\s?\d+ to [€$]\s?\d+ for 50 minutes/);
   });
 
   test("says nothing about booking a session", async ({ request }) => {

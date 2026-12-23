@@ -1,14 +1,16 @@
 /**
  * ============================================================
- * take-signup — the worksheet PDF, and the monthly letter
+ * take-signup — the worksheet PDF, the monthly letter, the course waiting lists
  * ============================================================
- * Two things a reader can ask for on a /take page, in one request:
+ * What a reader can ask for:
  *
  *   pdf     one transactional email carrying a link to the worksheet
  *   letter  Brevo's double opt-in, which sends its own confirmation and adds
  *           the address to the list only once the reader clicks it
+ *   waitlist  the same double opt-in, into the list of one course that is
+ *             not written yet; always asked for on its own
  *
- * They are independent: the PDF goes out whether or not the letter is ticked,
+ * The first two are independent: the PDF goes out whether or not the letter is ticked,
  * and the letter box is separate and unticked by default.
  *
  * ⚠️ The address is never logged, never written to the database, and never
@@ -24,7 +26,9 @@ import {
   confirmationReturnUrl,
   pageUrl,
   refuse,
+  SOURCES,
   type SourceKey,
+  waitlistReturnUrl,
   worksheetUrl,
 } from "./lib/sources.ts";
 
@@ -95,23 +99,27 @@ async function withinRateLimit(supabase: any, bucket: string): Promise<boolean> 
 const PLAUSIBLE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Asks Brevo to send its own double opt-in confirmation.
+ * Asks Brevo to send its own double opt-in confirmation, for the letter or for
+ * a waiting list; `step` names which in the log.
  *
  * The address reaches the list only after the reader clicks the link in that
  * email; nothing here adds a contact directly.
  */
-async function requestLetterConfirmation(
+async function requestConfirmation(
   apiKey: string,
-  email: string,
-  lang: string,
-  source: SourceKey,
+  { email, lang, source, step, listId, templateId, redirectionUrl }: {
+    email: string;
+    lang: string;
+    source: SourceKey;
+    step: "letter" | "waitlist";
+    listId: number | null;
+    templateId: number | null;
+    redirectionUrl: string;
+  },
   requestId: string,
 ): Promise<"pending" | "failed"> {
-  const listId = Number(Deno.env.get("BREVO_LETTER_LIST_ID"));
-  const templateId = Number(Deno.env.get("BREVO_DOI_TEMPLATE_ID"));
-
   if (!listId || !templateId) {
-    logError(requestId, "letter", "NOT_CONFIGURED", "list or template id missing");
+    logError(requestId, step, "NOT_CONFIGURED", "list or template id missing");
     return "failed";
   }
 
@@ -119,7 +127,7 @@ async function requestLetterConfirmation(
     email,
     includeListIds: [listId],
     templateId,
-    redirectionUrl: confirmationReturnUrl(siteUrl(), source),
+    redirectionUrl,
   };
 
   // Only when the attributes exist in Brevo; sending unknown ones is rejected.
@@ -144,16 +152,16 @@ async function requestLetterConfirmation(
     // success: the reply must never tell a stranger who is subscribed.
     const body = await res.text();
     if (res.status === 400 && /already|exist/i.test(body)) {
-      logInfo(requestId, "letter", { outcome: "already_subscribed" });
+      logInfo(requestId, step, { outcome: "already_subscribed" });
       return "pending";
     }
 
-    logError(requestId, "letter", "BREVO_REJECTED", `status=${res.status}`);
+    logError(requestId, step, "BREVO_REJECTED", `status=${res.status}`);
     return "failed";
   } catch (err) {
     clearTimeout(timeoutId);
     const isTimeout = err instanceof Error && err.name === "AbortError";
-    logError(requestId, "letter", isTimeout ? "BREVO_TIMEOUT" : "BREVO_UNREACHABLE");
+    logError(requestId, step, isTimeout ? "BREVO_TIMEOUT" : "BREVO_UNREACHABLE");
     return "failed";
   }
 }
@@ -181,6 +189,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const email = typeof body.email === "string" ? body.email.trim() : "";
     const pdf = body.pdf === true;
     const letter = body.letter === true;
+    const waitlist = body.waitlist === true;
     const lang = body.lang === "ru" ? "ru" : "en";
     const source = body.source as SourceKey;
 
@@ -191,12 +200,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
     // reason into the sentence that fits it. A source with no worksheet asking
     // for one is refused rather than falling through to an email carrying a
     // broken link.
-    const refusal = refuse(source, { pdf, letter });
+    const refusal = refuse(source, { pdf, letter, waitlist });
     if (refusal) {
       const said = {
         "unknown-source": "Unknown source.",
         "nothing-asked-for": "Nothing was asked for.",
         "no-worksheet": "That source has no worksheet.",
+        "wrong-list": "That source has no such list.",
       }[refusal];
       return errorResponse(400, "VALIDATION_FAILED", said, requestId);
     }
@@ -233,13 +243,41 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     let letterResult: "pending" | "failed" | "skipped" = "skipped";
     if (letter) {
-      letterResult = await requestLetterConfirmation(brevoApiKey, email, lang, source, requestId);
+      letterResult = await requestConfirmation(brevoApiKey, {
+        email,
+        lang,
+        source,
+        step: "letter",
+        listId: Number(Deno.env.get("BREVO_LETTER_LIST_ID")),
+        templateId: Number(Deno.env.get("BREVO_DOI_TEMPLATE_ID")),
+        redirectionUrl: confirmationReturnUrl(siteUrl(), source),
+      }, requestId);
+    }
+
+    let waitlistResult: "pending" | "failed" | "skipped" = "skipped";
+    const list = SOURCES[source].waitlist;
+    if (waitlist && list) {
+      waitlistResult = await requestConfirmation(brevoApiKey, {
+        email,
+        lang,
+        source,
+        step: "waitlist",
+        listId: list.listId,
+        templateId: list.confirmTemplateId[lang],
+        redirectionUrl: waitlistReturnUrl(siteUrl(), source, lang),
+      }, requestId);
     }
 
     // No address anywhere in this line — the outcome is all that is recorded.
-    logInfo(requestId, "done", { source, lang, pdf: pdfResult, letter: letterResult });
+    logInfo(requestId, "done", { source, lang, pdf: pdfResult, letter: letterResult, waitlist: waitlistResult });
 
-    return new Response(JSON.stringify({ ok: true, pdf: pdfResult, letter: letterResult, requestId }), {
+    return new Response(JSON.stringify({
+      ok: true,
+      pdf: pdfResult,
+      letter: letterResult,
+      waitlist: waitlistResult,
+      requestId,
+    }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {

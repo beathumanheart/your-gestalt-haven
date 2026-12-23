@@ -112,7 +112,7 @@ export const topicsEN: TopicsContent = {
         "Ageing, time and mortality",
         "“Is this really my life?”",
       ],
-      own: "feelings-map",
+      own: "emigration",
       session: {
         title: "Individual session",
         description:
@@ -199,7 +199,7 @@ export const topicsRU: TopicsContent = {
         "Старение, время и конечность",
         "«Это правда моя жизнь?»",
       ],
-      own: "feelings-map",
+      own: "emigration",
       session: {
         title: "Индивидуальная сессия",
         description:

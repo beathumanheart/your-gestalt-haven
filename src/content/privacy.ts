@@ -34,7 +34,7 @@ export interface PrivacyContent {
 
 export const privacyEN: PrivacyContent = {
   title: "Privacy",
-  updated: "Last updated: 23 September 2026",
+  updated: "Last updated: 23 December 2026",
   intro: [
     "This page explains what happens to the information you give this site, and what it collects while you read. It is a small practice, so the answer is mostly: very little, and not for long.",
     "The practice is run by Human Heart, in Brussels 1000, Belgium. For anything on this page, write to be@humanheart.life.",
@@ -65,6 +65,14 @@ export const privacyEN: PrivacyContent = {
         "Subscribing is a separate, unticked choice. If you tick it, Brevo sends one email asking you to confirm the address is yours, and nothing is sent until you do. Brevo records that confirmation, including when it happened and the IP address it came from, which is how consent is evidenced.",
         "The basis is your consent. Every letter carries an unsubscribe link, and you can leave at any time; your address is removed from the list when you do.",
         "If you ask only for the worksheet PDF and do not tick the letter, your address is not added to any list. It stays in Brevo's sending log for that one message.",
+      ],
+    },
+    {
+      id: "waiting-lists",
+      title: "Waiting lists for courses",
+      paras: [
+        "Each course that is not written yet has its own waiting list, kept in Brevo. As with the letter, you are asked to confirm the address first, and nothing else is sent until you do.",
+        "The address is used to tell you about that course, and joining does not subscribe you to the letter. The basis is your consent, and every email carries an unsubscribe link.",
       ],
     },
     {

@@ -135,6 +135,24 @@ export const FIRST_SESSION_TEXT: RouteText = {
     "Сколько стоит первая встреча с Женей (60–100 €, сумму выбираете вы), что происходит за пятьдесят минут и как всё устроено, если вам 16 или 17.",
 };
 
+export const COURSE_BURNOUT_TEXT: RouteText = {
+  titleEn: "The alchemy of burnout: waiting list | Human Heart",
+  descriptionEn:
+    "A course on burnout and exhaustion by Genia, a Gestalt counsellor. It is not written yet: join the waiting list to be the first to know.",
+  titleRu: "Алхимия выгорания: список ожидания | Human Heart",
+  descriptionRu:
+    "Курс Жени, гештальт-терапевта, о выгорании и истощении. Он ещё не написан: запишитесь в список ожидания и узнаете о нём первыми.",
+};
+
+export const COURSE_EMIGRATION_TEXT: RouteText = {
+  titleEn: "Living in emigration: waiting list | Human Heart",
+  descriptionEn:
+    "A course by Genia, a Gestalt counsellor, on leaving a country and living in another one. It is not written yet: join the waiting list to be the first to know.",
+  titleRu: "Жизнь в эмиграции: список ожидания | Human Heart",
+  descriptionRu:
+    "Курс Жени, гештальт-терапевта, об отъезде и о жизни в другой стране. Он ещё не написан: запишитесь в список ожидания и узнаете о нём первыми.",
+};
+
 export const LETTER_TEXT: RouteText = {
   titleEn: "The monthly letter | Human Heart",
   descriptionEn:
@@ -162,7 +180,7 @@ export const PRIVACY_TEXT: RouteText = {
  *
  * Deliberately absent:
  *   - /feeling — redirects to /take/feelings-map, so it has nothing to index.
- *   - /take/* items not written yet — they render a noindex placeholder.
+ *   - /take/* items not written yet and without a waiting list — they render a noindex placeholder.
  *   - /s/:slug, /c/:slug — capability tokens, see FORBIDDEN_PATH_SEGMENTS.
  *   - /book/offer/:slug — hidden offers, unlisted by design.
  *   - /booking-cancelled — noindex transactional page.
@@ -192,6 +210,8 @@ export const STATIC_ROUTES: readonly StaticRoute[] = [
     changefreq: "monthly",
     ...FIRST_SESSION_TEXT,
   },
+  { path: "/take/course", priority: "0.6", changefreq: "monthly", ...COURSE_BURNOUT_TEXT },
+  { path: "/take/emigration", priority: "0.6", changefreq: "monthly", ...COURSE_EMIGRATION_TEXT },
   { path: "/letter", priority: "0.5", changefreq: "monthly", langs: ["en"], ...LETTER_TEXT },
   { path: "/offer-agreement", priority: "0.3", changefreq: "yearly", ...OFFER_AGREEMENT_TEXT },
 ] as const;

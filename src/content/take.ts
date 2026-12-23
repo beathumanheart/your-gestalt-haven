@@ -11,7 +11,8 @@
  * ============================================================
  */
 
-export type TakeStatus = "live" | "prep" | "later";
+/** `waitlist`: not written yet, with a page where a reader can ask to be told. */
+export type TakeStatus = "live" | "prep" | "later" | "waitlist";
 
 export interface TakeItem {
   /** URL segment under /take/. Never translated. */
@@ -30,6 +31,9 @@ export interface TakeContent {
   intro: string;
   statuses: Record<TakeStatus, string>;
   items: TakeItem[];
+  /** Heading and line above the courses, which are not the free material. */
+  coursesTitle: string;
+  coursesIntro: string;
   /** Shown on the not-yet-written item pages. */
   soonBody: string;
   back: string;
@@ -44,6 +48,7 @@ export const takeEN: TakeContent = {
     live: "live",
     prep: "in preparation",
     later: "later",
+    waitlist: "waiting list open",
   },
   items: [
     {
@@ -77,12 +82,22 @@ export const takeEN: TakeContent = {
     },
     {
       slug: "course",
-      status: "prep",
+      status: "waitlist",
       kind: "Course",
       title: "The alchemy of burnout",
-      description: "Written in sections and published as each one is finished.",
+      description: "A course on burnout and exhaustion.",
+    },
+    {
+      // Title is provisional, like the course.
+      slug: "emigration",
+      status: "waitlist",
+      kind: "Course",
+      title: "Living in emigration",
+      description: "A course on leaving a country and living in another one.",
     },
   ],
+  coursesTitle: "Courses to come",
+  coursesIntro: "They are not written yet. Join a waiting list and you will be the first to know.",
   soonBody: "This one is not written yet. The rest of the shelf is here.",
   back: "Back to Take with you",
 };
@@ -96,6 +111,7 @@ export const takeRU: TakeContent = {
     live: "доступно",
     prep: "в работе",
     later: "позже",
+    waitlist: "открыт список ожидания",
   },
   items: [
     {
@@ -121,12 +137,21 @@ export const takeRU: TakeContent = {
     },
     {
       slug: "course",
-      status: "prep",
+      status: "waitlist",
       kind: "Курс",
       title: "Алхимия выгорания",
-      description: "Пишется частями и выходит по мере готовности каждой.",
+      description: "Курс о выгорании и истощении.",
+    },
+    {
+      slug: "emigration",
+      status: "waitlist",
+      kind: "Курс",
+      title: "Жизнь в эмиграции",
+      description: "Курс об отъезде и о жизни в другой стране.",
     },
   ],
+  coursesTitle: "Будущие курсы",
+  coursesIntro: "Они ещё не написаны. Запишитесь в список ожидания и узнаете первыми.",
   soonBody: "Этот материал ещё не написан. Остальная полка — здесь.",
   back: "Назад, к материалам",
 };

@@ -82,8 +82,10 @@ describe("refusing a request", () => {
   const letter = { pdf: false, letter: true };
   const pdf = { pdf: true, letter: false };
 
-  it("accepts the letter from all three sources", () => {
-    for (const key of keys) {
+  it("accepts the letter from every source but the waiting lists", () => {
+    const lettered = keys.filter((key) => !SOURCES[key].waitlist);
+    expect(lettered).toHaveLength(3);
+    for (const key of lettered) {
       expect(refuse(key, letter), key).toBeNull();
     }
   });

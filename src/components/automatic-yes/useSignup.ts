@@ -44,15 +44,22 @@ interface SubmitArgs {
   email: string;
   pdf: boolean;
   letter: boolean;
+  /** Only from a course page, and never together with the letter. */
+  waitlist?: boolean;
   /** Honeypot. Anything in it means a bot filled the form. */
   company: string;
 }
 
-export const useSignup = (m: SignupOutcomeMessages, source: SignupSource) => {
+export const useSignup = (
+  m: SignupOutcomeMessages,
+  source: SignupSource,
+  /** Decides the language of the confirmation email. */
+  lang: "en" | "ru" = "en",
+) => {
   const [state, setState] = useState<SignupState>("idle");
   const [message, setMessage] = useState("");
 
-  const submit = async ({ email, pdf, letter, company }: SubmitArgs) => {
+  const submit = async ({ email, pdf, letter, waitlist = false, company }: SubmitArgs) => {
     setState("sending");
     setMessage("");
 
@@ -62,7 +69,7 @@ export const useSignup = (m: SignupOutcomeMessages, source: SignupSource) => {
     if (pdf) trackPdfRequested({ source, with_letter: letter });
 
     const { data, error } = await supabase.functions.invoke("take-signup", {
-      body: { email, pdf, letter, company, source, lang: "en" },
+      body: { email, pdf, letter, ...(waitlist && { waitlist }), company, source, lang },
     });
 
     if (error) {
@@ -77,9 +84,10 @@ export const useSignup = (m: SignupOutcomeMessages, source: SignupSource) => {
       return;
     }
 
-    const result = data as { pdf?: string; letter?: string } | null;
+    const result = data as { pdf?: string; letter?: string; waitlist?: string } | null;
     const pdfFailed = pdf && result?.pdf !== "sent";
     const letterFailed = letter && result?.letter !== "pending";
+    const waitlistFailed = waitlist && result?.waitlist !== "pending";
 
     if (pdf) {
       trackPdfResult({
@@ -89,7 +97,7 @@ export const useSignup = (m: SignupOutcomeMessages, source: SignupSource) => {
       });
     }
 
-    if (pdfFailed || letterFailed) {
+    if (pdfFailed || letterFailed || waitlistFailed) {
       setState("error");
       setMessage(m.error);
       return;

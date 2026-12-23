@@ -30,6 +30,8 @@ const ROUTES = [
   "/en/letter?letter=confirmed",
   "/en/privacy",
   "/en/take",
+  "/en/take/course",
+  "/ru/take/emigration",
   "/en/take/automatic-yes",
   "/en/offer-agreement",
 ];

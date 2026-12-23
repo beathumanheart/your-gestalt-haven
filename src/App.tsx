@@ -34,6 +34,7 @@ const TakeIndex = lazy(() => import("./pages/TakeIndex"));
 const TakeItemSoon = lazy(() => import("./pages/TakeItemSoon"));
 const TakeAutomaticYes = lazy(() => import("./pages/TakeAutomaticYes"));
 const TakeFirstSession = lazy(() => import("./pages/TakeFirstSession"));
+const TakeCourse = lazy(() => import("./pages/TakeCourse"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Letter = lazy(() => import("./pages/Letter"));
 const FeelingsLegacyRedirect = lazy(() => import("./pages/FeelingsLegacyRedirect"));
@@ -235,6 +236,18 @@ const App = () => (
                 </LangLayout>
               }
             />
+            {/* Courses not written yet, each with a waiting list. */}
+            {(["course", "emigration"] as const).map((slug) => (
+              <Route
+                key={slug}
+                path={`/:lang/take/${slug}`}
+                element={
+                  <LangLayout>
+                    <TakeCourse slug={slug} />
+                  </LangLayout>
+                }
+              />
+            ))}
             <Route
               path="/:lang/take/:slug"
               element={

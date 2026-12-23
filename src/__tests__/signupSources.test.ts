@@ -40,7 +40,13 @@ describe("sign-up sources", () => {
     expect(appSources).toEqual(functionSources);
   });
 
-  it("includes the three the site actually uses", () => {
-    expect(functionSources).toEqual(["automatic-yes", "letter-footer", "letter-page"]);
+  it("includes the ones the site actually uses", () => {
+    expect(functionSources).toEqual([
+      "automatic-yes",
+      "letter-footer",
+      "letter-page",
+      "waitlist-burnout",
+      "waitlist-emigration",
+    ]);
   });
 });

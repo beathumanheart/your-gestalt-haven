@@ -23,4 +23,9 @@ export const SIGNUP_ENABLED = true;
  * A union rather than `string` so a new mount point has to name itself, and
  * cannot quietly attribute its subscribers to the worksheet.
  */
-export type SignupSource = "automatic-yes" | "letter-page" | "letter-footer";
+export type SignupSource =
+  | "automatic-yes"
+  | "letter-page"
+  | "letter-footer"
+  | "waitlist-burnout"
+  | "waitlist-emigration";

@@ -18,7 +18,7 @@ const STYLES = `
 .tk-card { display: flex; flex-direction: column; height: 100%; padding: 24px 28px; border-radius: 16px; background: #F5F6F1; border: 1px solid #C6CEBF; text-decoration: none; color: inherit; }
 .tk-card-title { font-family: Fraunces,Literata,Georgia,serif; font-weight: 400; font-size: 19px; line-height: 1.16; margin: 10px 0 0; color: #232A21; }
 @media (min-width: 700px) { .tk-card-title { font-size: 22px; } }
-/* Only a live card is a link, so only a live card reacts to the pointer. The
+/* Only a card with a page is a link, so only a live card reacts to the pointer. The
    status badge is what mutes the others — not a dimmed card. */
 a.tk-card { transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease; }
 a.tk-card:hover { border-color: #2F5744; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(70,64,57,.09); }
@@ -29,6 +29,7 @@ div.tk-card { cursor: default; }
 const BADGE: Record<string, { bg: string; fg: string }> = {
   live: { bg: "#DFE6DA", fg: "#2F5744" },
   prep: { bg: "#DFE6DA", fg: "#5F6959" },
+  waitlist: { bg: "#E8C6BC", fg: "#7E3019" },
   later: { bg: "#DFE6DA", fg: "#5F6959" },
 };
 
@@ -55,7 +56,7 @@ const TakeIndex = () => {
       </>
     );
 
-    return item.status === "live" ? (
+    return item.status === "live" || item.status === "waitlist" ? (
       <Link key={item.slug} className="tk-card" to={langPath(`/take/${item.slug}`)}>
         {inner}
       </Link>
@@ -97,7 +98,15 @@ const TakeIndex = () => {
           <p className="tk-intro" style={{ margin: "18px 0 0", fontSize: 16, lineHeight: 1.75, color: "#4C5548" }}>
             {t.intro}
           </p>
-          <div className="tk-grid">{t.items.map(card)}</div>
+          <div className="tk-grid">{t.items.filter((i) => i.status !== "waitlist").map(card)}</div>
+
+          <h2 className="heading-section" style={{ marginTop: "clamp(48px,6vw,72px)" }}>
+            {t.coursesTitle}
+          </h2>
+          <p className="tk-intro" style={{ margin: "14px 0 0", fontSize: 16, lineHeight: 1.75, color: "#4C5548" }}>
+            {t.coursesIntro}
+          </p>
+          <div className="tk-grid">{t.items.filter((i) => i.status === "waitlist").map(card)}</div>
         </div>
       </main>
       <Footer />

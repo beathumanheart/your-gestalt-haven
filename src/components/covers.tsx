@@ -56,8 +56,21 @@ const CourseCover = ({ label }: { label: string }) => (
   </svg>
 );
 
+const EmigrationCover = ({ label }: { label: string }) => (
+  <svg viewBox="0 0 480 420" role="img" aria-label={label} className="block w-full h-auto">
+    <circle cx="240" cy="172" r="62" fill="#E8C6BC" />
+    <path d="M20 262c18-66 64-104 122-104 34 0 60 40 74 104z" fill="#33402F" />
+    <path d="M460 262c-14-46-50-78-98-78-36 0-62 32-76 78z" fill="#C9603C" />
+    <path d="M20 262h440v26c-37 22-73 22-110 0s-73-22-110 0-73 22-110 0-73-22-110 0z" fill="#8FA7B0" />
+    <path d="M20 316c37-22 73-22 110 0s73 22 110 0 73-22 110 0 73 22 110 0v28c-37 22-73 22-110 0s-73-22-110 0-73 22-110 0-73-22-110 0z" fill="#8FA7B0" fillOpacity=".5" />
+    <path d="M212 262h64l-13 24h-38z" fill="#EFEBE1" />
+    <path d="M241 256v-54l28 54z" fill="#EFEBE1" />
+  </svg>
+);
+
 const COVERS: Record<string, (props: { label: string }) => JSX.Element> = {
   course: CourseCover,
+  emigration: EmigrationCover,
   "feelings-map": FeelingsMapCover,
   "automatic-yes": AutomaticYesCover,
   "first-session": FirstSessionCover,
